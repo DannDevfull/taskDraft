@@ -20,39 +20,45 @@ if(dadosSalvos == null){
 
 function renderizarTarefa(tarefa){
             
-            let tagDiv = document.createElement('div');
-            let tagAncora = document.createElement('span');
-            let buttonDelete = document.createElement('button');
-            let text = tarefa.descricao;
-            
+            const tagDiv = document.createElement('div');
+            const subDiv = document.createElement("div");
+            const tagAncora = document.createElement('span');
+            const information = document.createElement("p");
+            const buttonDelete = document.createElement('button');
+            const text = tarefa.descricao;
+
+
+            subDiv.classList.add("initTask")
+            information.classList.add("p-info");
 
             if(tarefa.titulo == "Sem título"){
-                 tagAncora.textContent = "Clique aqui para editar esse campo";
+                 subDiv.textContent = "Clique aqui para editar esse campo";
             }else{
-                tagAncora.textContent = tarefa.titulo;
+                subDiv.textContent = tarefa.titulo;
+                information.textContent += "Clique duas vezes para entrar na tarefa";
             }
 
 
 
             // O que vou carregar é a minha página com o id único da tarefa
-            tagAncora.setAttribute('data-url','tarefas.html?id='+ tarefa.id);
+            subDiv.setAttribute('data-url','tarefas.html?id='+ tarefa.id);
         
 
         
 
         
-            tagAncora.addEventListener('click', function(){
-                tagAncora.contentEditable = 'true';
-                tagAncora.focus();
+            subDiv.addEventListener('click', function(){
+                subDiv.contentEditable = 'true';
+                subDiv.focus();
                 // focus coloca o curso piscando dentro dele
 
             });
 
-            tagAncora.addEventListener('dblclick', function() {
+            subDiv.addEventListener('dblclick', function() {
                 
-                if(tagAncora.textContent == ""){
+                if(subDiv.textContent == ""){
                     alert("Você ainda não digitou o nome de sua tarefa")
-                    tagAncora.contentEditable = "false"
+                    subDiv.contentEditable = "false"
                 }else{
 
                     const url = this.getAttribute('data-url');
@@ -62,13 +68,13 @@ function renderizarTarefa(tarefa){
             });
 
                 // click fora para sair do modo de edição
-                tagAncora.addEventListener('blur', function(){
-                if(tagAncora.textContent == ''){
+                subDiv.addEventListener('blur', function(){
+                if(subDiv.textContent == ''){
                     alert('Por favor, dê um nome a sua tarefa!');
-                    tagAncora.contentEditable = 'true'
+                    subDiv.contentEditable = 'true'
                 }else{
-                    tagAncora.contentEditable = 'false';
-                    tarefa.titulo = tagAncora.textContent;
+                    subDiv.contentEditable = 'false';
+                    tarefa.titulo = subDiv.textContent;
                     salvarTarefas();
 
                     console.log('Conteúdo pronto para navegação');
@@ -97,10 +103,12 @@ function renderizarTarefa(tarefa){
 
 
         buttonDelete.textContent = "Excluir";
-    
         tagDiv.textContent += text;
+        tagDiv.appendChild(subDiv);
         tagDiv.appendChild(buttonDelete);
-        tagDiv.appendChild(tagAncora);
+        subDiv.appendChild(tagAncora);
+        subDiv.appendChild(information);
+        
         tasksArticle.appendChild(tagDiv);
 }
 
