@@ -229,8 +229,8 @@ main .hero{
             align-items: center;
             flex-wrap: wrap;
             width: 100%;
-            padding: 2.2rem;
-            margin-bottom: 4rem;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
             border-bottom: 0.1rem solid var(--cards);
             
 
@@ -263,8 +263,7 @@ main .hero{
                 padding: 1.2rem;
                 width: 33%;
                 max-width: 850px;
-                overflow-wrap:break-word ;
-                margin-top: 2rem;
+                overflow-wrap:break-word;
                 color: var(--cards);
                 user-select: none;
                 transition: 0.4s ease-in;
