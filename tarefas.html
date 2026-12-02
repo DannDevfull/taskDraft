@@ -52,35 +52,47 @@
                     <h2>Minhas Tarefas</h2>
                     <button class="btnTask">Adicionar mais tarefas</button>
                 </div>
-
                 <!-- tarefas deverão ser criadas dinamicamento pelo JS -->
+
                 <section id="agenda-tarefa" hidden>
                     <h2>Agenda da tarefa</h2>
+                    <div class="agendaTarefas">
+                        <div class="calendar"></div>
+                        <div class="status">
+                            <!--
+                             Aqui deve ter a quantidades de dias que faltam para vencer o dia determinado de cada tarefa criada. Criado dinamicamente pelo JS.
+                            -->
+                             <p>Dias restantes</p>
 
-                    <form>
-                        <label>
-                            Evento
-                            <input name="titulo" maxlength="100" required>
-                        </label>
 
-                        <label>
-                            Data
-                            <input name="data" type="date" required>
-                        </label>
-
-                        <label>
-                            Horário (opcional)
-                            <input name="hora" type="time">
-                        </label>
-
-                        <button type="submit">Adicionar evento</button>
-                    </form>
-
-                    <button type="button" id="excluir-evento" hidden>Excluir evento</button>
-                    <p role="status"></p>
-
-                    <div class="calendar"></div>
+                            <!-- 
+                            Aqui deve haver um aviso do tipo:
+                                "Ultrapassa a data marcada em:
+                                    30 dez 2026"
+                            Criado pelo JS
+                            -->
+                        </div>
+                    </div>
                 </section>
+            </section>
+
+            <section class="tasks">
+                <h2>Rascunhos</h2>
+                <h3>Organize duas ideias nos campos abaixos</h3>
+
+                <!-- 
+                    Os campos de rascunhos devem ser criados com o JS dentro da div: rascunhos. 
+                 -->
+                 <div class="rascunhos">
+                 </div>
+            </section>
+
+            <section class="question">
+                <h2>Dúvidas?</h2>
+                <h3>Pergunte a nossa inteligência Artificial integrada</h3>
+
+                <div class="inteligenciaArtificial">
+                </div>
             </section>
 
 

@@ -21,6 +21,9 @@ if (tarefas == null){
 // Selecionando o seletor que está em meu HTML, preparando para colocar elemento dentro dele pelo JS
 const containerLayout = document.querySelector(".tarefaName");
 
+// Status das tarefas
+const status = document.querySelector(".status");
+
 // Validando se o ID do meu Objeto é o mesmo puxado da URL
 const comparandoTarefas = listaObjetos.find( (tarefaAtual) => {
     return tarefaAtual.id === idParams;
@@ -36,6 +39,11 @@ if (comparandoTarefas){
 
     containerLayout.appendChild(titleN2);
     containerLayout.appendChild(titleN3);
+
+    
+    // Títulos do Status da tarefa
+    status.appendChild(titleN2);
+    status.appendChild(titleN3);
 }else{
     let paragrafo = document.createElement("p");
     paragrafo.textContent = "tarefa não encontrada!"
@@ -43,7 +51,78 @@ if (comparandoTarefas){
 }
 
 
+
 // Aplicando o calendário no projeto
+if(comparandoTarefas) {
+    // 
+    const agenda = document.querySelector("#agenda-tarefa");
+    const grade = agenda.querySelector(".calendar");
+
+    // O Id faz com que suas próprias tarefas tenha sua marcações
+    const prefixo = "Taskord:dia" + comparandoTarefas.id + ":";
+
+
+    // Mostra a seção antes de a biblioteca calcular o tamanho da grade
+    agenda.hidden = false;
+
+    const calendario = new FullCalendar.Calendar(grade, {
+        initialView: "dayGridMonth", // Abre mostrando o mês
+        locale: "pt-br",             // Usa os nomes em português
+        height: "auto",              // Ajusta a altura do conteúdo
+        fixedWeekCount: false,       // Mostra as semanas necessárias
+        headerToolbar: {
+            left: "prev",
+            center: "title",
+            right: "next",
+        },
+        dayCellDidMount(info){
+            // Lê o atributo data-date do quadrado. Ex.: "2026-12-08"
+            const dia = info.el.dataset.date;
+            if(!dia) {
+                return;
+            }
+            // Junta a terefa e a data para identificar uma única marcação
+            const chave = prefixo + dia;
+
+            // Este botão transparente vai ocupar o quadrado inteiro do dia.
+            const botao = document.createElement("button");
+            botao.type = "button";
+            botao.className = "marcar-dia";
+
+            // Dá ao botão um nome completo para quem usa leitor de tela
+
+            botao.setAttribute(
+                "aria-label",
+                info.date.toLocaleDateString("pt-br", {dateStyle: "full"})
+            );
+
+            function mostrarMarca(){
+                // A comparação resulta em true ou false
+                const marcado = localStorage.getItem(chave) === "1";
+                botao.setAttribute("aria-pressed", String(marcado));
+            }
+
+
+            // Esta função roda quando a pessoa toca ou clica no dia
+            botao.addEventListener("click", () =>{
+                if(localStorage.getItem(chave) === "1"){
+                    localStorage.removeItem(chave);
+                }else{
+                    localStorage.setItem(chave, "1");
+                }
+                mostrarMarca();
+            });
+
+            // recupera a aparência certa quando o mês abre
+            mostrarMarca();
+
+            // Coloca o botão dentro do quadrado correpondente
+            info.el.append(botao);
+        }
+    });
+
+    calendario.render();
+}
 
 
 

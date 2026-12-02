@@ -86,6 +86,13 @@ h1{
 }
 
 
+#agenda-tarefa{
+    width: min(100%, 30rem);
+}
+
+
+
+
 
 
 /* Animando a letra "o" do nome da aplicação */
