@@ -143,9 +143,73 @@ if(comparandoTarefas) {
 
 // Colocando uma IA no projeto
 const formIA = document.querySelector("#form-ia");
-const campo = document.querySelector("#promtp");
+const campo = document.querySelector("#prompt");
 const saida = document.querySelector(".resposta");
-const enviar = document.querySelector("button");
+const enviar = formIA.querySelector('button[type="submit"]');
+
+formIA.addEventListener("submit", async (evento) =>{
+    evento.preventDefault();
+    
+    if(enviar.disabled){
+        return;
+    }
+
+    // Recebe o valor de texto sem espaços vazios
+    const pergunta = campo.value.trim();
+
+    if(pergunta.length < 20){
+        saida.textContent = "Escreva pelo menos 20 caracteres.";
+        return;
+    }
+
+    if(!comparandoTarefas || !window.puter?.ai?.chat){
+        saida.textContent = "Confira se a tarefa abriu e/ou se a Inteligência Artificial carregou.";
+        return;
+    }
+
+    enviar.disabled = true;
+    saida.textContent = "Pensando...";
+
+    try{
+        const resultado = await window.puter.ai.chat([
+            {
+                role:"system",
+                content: "Você é o assistente do Taskord. Responda em português de forma objetiva; não ofereça perguntas no final de cada explicação, pois no contexto dessa aplicação você não guarda as perguntas e resposta em sua memória. Portanto, seja objetivo, claro e preciso em suas soluções"
+                    + "com passos concretos para a tarefa. Os dias marcados são "
+                    + "datas escolhidas pelo usuário. Só considere uma data como "
+                    + "prazo se ele disser isso. Se faltar informação para "
+                    + "definir prioridade, peça o dado necessário."
+                    + "Ajude-o com todas as dúvidas em relação as tarefas do usuário"
+                    +"Evite caracteres como o *, prefira, no entanto, colocar a palavra importante em negrito"
+            },
+            {
+                role:"user",
+                content: pergunta,
+            }
+        ], {
+             model: "gpt-6-luna",
+             provider: "openai",
+        });
+
+        const texto = resultado?.message?.content;
+
+        if(typeof texto !== "string" || !texto.trim()){
+            throw new Error("Resposta sem texto.");
+        }
+        saida.textContent = texto;
+        
+
+    } catch(erro){
+        console.error("Falha ao consulta ao Puter", erro);
+        saida.textContent = "A consulta falhou. Confira a conexão e o acesso ao Puter e tente novamente.";
+
+    } finally{
+        enviar.disabled = false;
+    }
+
+    // Resetando o valor digitado no campo ao submeter a resposta 
+    campo.value = "";
+})
 
 
 

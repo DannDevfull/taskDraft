@@ -364,6 +364,40 @@ div.rascunhos{
 
 }
 
+.question .resposta{
+    display: flex;
+    flex-direction: row;
+    text-align: justify;
+    width: 65%;
+    height: auto;
+    margin: auto;
+    line-height: 2rem;
+    font-size: 1.2rem;
+    font-family: var(--font-man);
+    color: var(--text-color);
+}
+
+
+
+/* Estilizando o Footer */
+
+footer .logo{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    width: 90%;
+    margin: auto;
+    padding: 1rem;
+    border-top: 1px solid var(--text-color);
+
+    & p{
+        font-family: var(--font-man);
+        font-weight: 100;
+        font-size: 0.8rem;
+    }
+}
 
 
 
