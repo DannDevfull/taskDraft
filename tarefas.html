@@ -11,14 +11,16 @@
         <script src="vendor/fullcalendar/pt-br.global.min.js"></script>
         <title>Página de Tarefas</title>
     </head>
-    <body class="light-theme">
+    <body class="dark-theme">
         <header>
             <div class="logo">
                 <h1>Task<span class="letraAnimada"></span>rd</h1>
-                <div class="tarefaName">
-    
-                </div>
+                <div class="tarefaName"></div>
             </div>
+
+            <button class="change-theme">
+                <i class="fa-solid fa-moon" id="icon"></i>
+            </button>
         </header>
 
         <main>
@@ -30,10 +32,10 @@
                 <div class="cards">
                     <div class="card">
                         <i class="fa-solid fa-list-check"></i>
-                       <p>Total de tarefas</p>
+                        <p>Total de tarefas</p>
                     </div>
                     <div class="card">
-                       <i class="fa-regular fa-circle"></i>
+                        <i class="fa-regular fa-circle"></i>
                         <p>A fazer</p>
                     </div>
                     <div class="card">
@@ -52,28 +54,33 @@
                     <h2>Minhas Tarefas</h2>
                     <button class="btnTask">Adicionar mais tarefas</button>
                 </div>
-                <!-- tarefas deverão ser criadas dinamicamento pelo JS -->
 
-                <section id="agenda-tarefa" hidden>
+                <div class="createdTasks">
+                    <!-- tarefas deverão ser criadas dinamicamento pelo JS -->
+                </div>
+
+
+                <article id="agenda-tarefa" hidden>
                     <h2>Agenda da tarefa</h2>
                     <div class="agendaTarefas">
                         <div class="calendar"></div>
+
                         <div class="status">
                             <!--
-                             Aqui deve ter a quantidades de dias que faltam para vencer o dia determinado de cada tarefa criada. Criado dinamicamente pelo JS.
+                                 Aqui deve ter a quantidades de dias que faltam para vencer o dia determinado de cada tarefa criada. Criado dinamicamente pelo JS.
                             -->
                              <p>Dias restantes</p>
 
 
                             <!-- 
-                            Aqui deve haver um aviso do tipo:
+                                Aqui deve haver um aviso do tipo:
                                 "Ultrapassa a data marcada em:
                                     30 dez 2026"
-                            Criado pelo JS
+                                Criado pelo JS
                             -->
                         </div>
                     </div>
-                </section>
+                </article>
             </section>
 
             <section class="tasks">
@@ -91,16 +98,38 @@
                 <h2>Dúvidas?</h2>
                 <h3>Pergunte a nossa inteligência Artificial integrada</h3>
 
-                <div class="inteligenciaArtificial">
-                </div>
+                    <form id="form-ia" class="inteligenciaArtificial">
+                        <label for="Prompt">O que você quer saber sobre esta tarefa?</label>
+
+                        <input
+                            type="text"
+                            id="prompt"
+                            placeholder="Ex.: Como dividir o estudo entre os dias marcados?"
+                            minlength="20"
+                            maxlength="1000"
+                            required
+                        >
+
+                        <button type="submit">Perguntar à IA</button>
+                    </form>
+
+                    <p>
+                        Ao perguntar, você envia ao Puter a pergunta, o título, a descrição
+                        e os dias marcados desta tarefa.
+                    </p>
+
+                <div class="resposta" role="status"></div>
             </section>
-
-
-
-
         </main>
 
+        <footer>
+            <div class="logo">
+                <h1>Task<span class="letraAnimada"></span>rd</h1>
+                <p>&copy;2026. Todos os direitos reservados.</p>
+            </div>
+        </footer>
 
+        <script src="https://js.puter.com/v2/"></script>
         <script src="src/tarefasPage.js"></script>
     </body>
 </html>

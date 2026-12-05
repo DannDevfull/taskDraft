@@ -35,7 +35,6 @@ function renderizarTarefa(tarefa){
                  subDiv.textContent = "Clique aqui para editar esse campo";
             }else{
                 subDiv.textContent = tarefa.titulo;
-                information.textContent += "Clique duas vezes para entrar na tarefa";
             }
 
 
@@ -60,7 +59,6 @@ function renderizarTarefa(tarefa){
                     alert("Você ainda não digitou o nome de sua tarefa")
                     subDiv.contentEditable = "false"
                 }else{
-
                     const url = this.getAttribute('data-url');
                     window.location.href = url;
                 };
@@ -75,6 +73,7 @@ function renderizarTarefa(tarefa){
                 }else{
                     subDiv.contentEditable = 'false';
                     tarefa.titulo = subDiv.textContent;
+                    information.textContent += "Clique duas vezes para entrar na tarefa";
                     salvarTarefas();
 
                     console.log('Conteúdo pronto para navegação');
@@ -161,9 +160,14 @@ console.log(localStorage.getItem("ListaTarefas"));
 
 
 
-
+// Mudando o tema
+let icon = document.querySelector("#icon");
 buttonTheme.addEventListener('click', function(){
-  
-        document.body.classList.toggle('light-theme');
+    document.body.classList.toggle('light-theme');
     
+    if( document.body.classList == "dark-theme"){
+        icon.classList = "fa-solid fa-sun";
+    }else{
+        icon.classList = "fa-solid fa-moon";
+    }
 });

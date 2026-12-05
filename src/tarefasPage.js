@@ -20,7 +20,6 @@ if (tarefas == null){
 
 // Selecionando o seletor que está em meu HTML, preparando para colocar elemento dentro dele pelo JS
 const containerLayout = document.querySelector(".tarefaName");
-
 // Status das tarefas
 const status = document.querySelector(".status");
 
@@ -42,13 +41,31 @@ if (comparandoTarefas){
 
     
     // Títulos do Status da tarefa
-    status.appendChild(titleN2);
-    status.appendChild(titleN3);
+    // Esse cloneNode faz com que a mesma linha opere nos dois lugares, pois a appendChild move os elemento
+    // Logo, estamos criando uma cópia do texto e o original continua intacto
+    status.appendChild(titleN2.cloneNode(true));
+    status.appendChild(titleN3.cloneNode(true));
 }else{
     let paragrafo = document.createElement("p");
     paragrafo.textContent = "tarefa não encontrada!"
     containerLayout.appendChild(paragrafo);
 }
+
+
+
+// Mudar tema
+const themaChange = document.querySelector(".change-theme");
+let icon = document.querySelector("#icon");
+themaChange.addEventListener("click", () =>{
+    document.body.classList.toggle("light-theme");
+
+    if(document.body.classList == "dark-theme"){
+        icon.classList = "fa-solid fa-sun";
+    }else{
+        icon.classList ="fa-solid fa-moon";
+    }
+})
+
 
 
 
@@ -123,6 +140,14 @@ if(comparandoTarefas) {
 
     calendario.render();
 }
+
+// Colocando uma IA no projeto
+const formIA = document.querySelector("#form-ia");
+const campo = document.querySelector("#promtp");
+const saida = document.querySelector(".resposta");
+const enviar = document.querySelector("button");
+
+
 
 
 

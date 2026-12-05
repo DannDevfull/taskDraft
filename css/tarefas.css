@@ -58,7 +58,7 @@ header{
     width: 92%;
     margin: auto;
     padding: 3rem 0 2rem;
-    border-bottom: 1px solid var(--color-placeHolder);
+    border-bottom: 1px solid var(--text-color);
 }
 
 .logo{
@@ -69,7 +69,7 @@ header{
 
 h1{
     font-family: var(--font-corm);
-    font-size: 3rem;
+    font-size: 4rem;
     font-weight: 600;
 }
 
@@ -86,9 +86,140 @@ h1{
 }
 
 
+.chage-theme{
+    cursor: pointer;
+}
+
+
+
 #agenda-tarefa{
     width: min(100%, 30rem);
 }
+
+
+/* Estilização geral das seções da aplicação */
+section{
+    width: 90%;
+    margin: auto;
+}
+
+/* Estilização da seção Hero */
+.hero{
+    display: flex;
+    flex-direction: column;
+}
+
+.description{
+   font-family: var(--font-corm);
+   font-size: 1.8rem;
+  
+   margin-top: 3rem;
+}
+
+.cards{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    margin: 3.6rem;
+
+    & .card{
+        padding: 2rem 2rem;
+        border-radius: 10px;
+        text-align: center;
+        height: auto;
+        background-color: var(--Bg-color);
+    }
+
+}
+
+
+
+
+
+/* Estilização da seção notes */
+
+.notes .addTask{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+
+
+#agenda-tarefa {
+    width: 80%;
+    margin: auto;
+}
+
+/* Cada quadrado vira a referência de posição para o seu próprio botão. */
+#agenda-tarefa .fc-daygrid-day {
+    position: relative;
+}
+
+/* Reserva altura para o número, a bolinha e o toque do dedo. */
+#agenda-tarefa .fc-daygrid-day-frame{
+    min-height: 3rem;
+}
+
+/* Centraliza o número do dia. */
+#agenda-tarefa .fc-daygrid-day-top {
+    justify-content: center;
+}
+
+#agenda-tarefa .marcar-dia{
+    position: absolute;
+    inset: 0;                   /* Encosta nas quatro bordas do quadrado. */
+    width: 100%;
+    height: 100%;               /* Toda a área aceita o toque. */
+    z-index: 5;                 /* O botão recebe o clique até sobre o número. */
+    background: transparent;    /* O número continua visível por baixo. */
+    cursor: pointer;
+    display: grid;
+    place-items: end center;    /* Posiciona a bolinha embaixo e no centro. */
+    padding-bottom: 0.25rem;    /* Afasta a bolinha da borda. */
+}
+
+/* Só um botão marcado recebe a bolinha, na cor de destaque do seu tema. */
+#agenda-tarefa .marcar-dia[aria-pressed="true"]::after {
+    content: "●";
+    color: var(--high);
+}
+
+/* Seu CSS geral remove o contorno. Aqui ele volta para o uso por teclado. */
+#agenda-tarefa :focus-visible {
+    outline: 2px solid var(--text-color);
+    outline-offset: -3px;
+}
+
+
+.agendaTarefas{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    
+    & .calendar{
+        display: flex;
+        width: 37.6%;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
