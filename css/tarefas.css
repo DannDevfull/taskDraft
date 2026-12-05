@@ -11,6 +11,8 @@
     --superficie-cartao: #fff;
     --color-place-light-theme: #ffffff81; 
     --color-place-dark-theme: #00000081; 
+    --color-card-IA-light: #18171769;
+    --color-card-IA-dark: #324766fd;
     --font-corm: "Cormorant Garamond", serif;
     --font-man:  "Manrope", sans-serif;
 
@@ -23,6 +25,7 @@
     --cards:var(--superficie-cartao);
     --text-color-dark:var(--texto-light);
     --color-placeHolder:var(--color-place-dark-theme);
+    --color-chat-Ia:var(--color-card-IA-dark);
     
 
 }
@@ -34,6 +37,7 @@
     --high: var(--destaque-light);
     --cards: var(--texto-light);
     --color-placeHolder:var(--color-place-light-theme);
+    --color-chat-Ia:var(--color-card-IA-light);
    
 }
 
@@ -55,6 +59,8 @@ body{
 
 header{
     display: flex;
+    flex-direction: row;
+    justify-content: space-between;
     width: 92%;
     margin: auto;
     padding: 3rem 0 2rem;
@@ -86,8 +92,26 @@ h1{
 }
 
 
-.chage-theme{
+.change-theme{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    max-width:4.2rem;
+    width: 10%;
+    padding: 1rem;
+    border-radius:0.6rem;
+    background-color: var(--cards);
+    color: var(--text-color-dark);
+    transition: 0.5s ease;
     cursor: pointer;
+}
+
+.change-theme:hover{
+    transform: translateY(-4px);
+    border: 0.1rem solid var(--text-color);
+    background-color: var(--high);
+    box-shadow: 0 0 20px var(--high);
 }
 
 
@@ -100,8 +124,13 @@ h1{
 /* Estilização geral das seções da aplicação */
 section{
     width: 90%;
+    height: auto;
     margin: auto;
+    margin-bottom: 250px;
 }
+
+
+
 
 /* Estilização da seção Hero */
 .hero{
@@ -111,7 +140,7 @@ section{
 
 .description{
    font-family: var(--font-corm);
-   font-size: 1.8rem;
+   font-size: 1.6rem;
   
    margin-top: 3rem;
 }
@@ -145,6 +174,10 @@ section{
     flex-direction: row;
     flex-wrap: wrap;
     justify-content: space-between;
+    margin-bottom: 4rem;
+    font-family: var(--font-corm);
+    font-size: 1.6rem;
+  
 }
 
 
@@ -152,6 +185,10 @@ section{
 #agenda-tarefa {
     width: 80%;
     margin: auto;
+
+    & h2{
+       font-family:var(--font-corm);
+    }
 }
 
 /* Cada quadrado vira a referência de posição para o seu próprio botão. */
@@ -199,11 +236,132 @@ section{
     display: flex;
     flex-direction: row;
     justify-content: space-between;
+    align-items: center;
+    margin-top: 1.6rem;
     
     & .calendar{
         display: flex;
+        text-align: center;
         width: 37.6%;
     }
+
+
+    & .status{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: auto;
+        max-width:50%;
+        text-align: center;
+        border: 1px solid var(--cards);
+        border-radius: 8px;
+        padding: 2rem 4rem;
+    }
+}
+
+
+
+
+
+
+
+/* Estilizando a seção tasks */
+
+.tasks{
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    font-family: var(--font-corm);
+
+    & h2{
+        font-size: 1.8rem;
+    }
+    & h3{
+        font-weight: 100;
+    }
+}
+
+div.rascunhos{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+
+
+
+
+
+
+
+
+
+.question{
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-corm);
+
+  & h2{
+   font-size: 1.8rem;
+  }
+  & h3{
+    font-weight: 100;
+  }
+}
+
+.inteligenciaArtificial{
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+   align-items: center;
+   width: 65%;
+   height: auto;
+   margin: auto;
+   margin-top: 4rem;
+
+    & label{
+        font-family: var(--font-man);
+        font-size: 1.2rem;
+        font-weight: 200;
+    }
+
+   & .prompt{
+        width: 100%;
+        height: auto;
+        margin-top: 1rem;
+        background-color: var(--color-chat-Ia);
+        color: var(--text-color);
+        border-radius: 0.8rem;
+        padding: 3rem;
+   }
+
+   & .prompt::placeholder{
+        color: var(--color-placeHolder);
+        font-family:var(--font-man);
+        font-weight: 600;
+        font-size: 1rem;
+   }
+
+
+
+   & .btn-IA{
+        display: flex;
+        padding: 1rem;
+        font-family: var(--font-man);
+        font-weight: 600;
+        color: var(--text-color);
+        background-color: transparent;
+        text-decoration:underline;
+        cursor: pointer;
+        transition: 0.3s ease;
+   }
+   & .btn-IA:hover{
+        transform: translateY(-2px);
+        color: var(--high);
+        font-weight: 700;
+   }
+
 }
 
 

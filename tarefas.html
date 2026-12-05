@@ -61,7 +61,7 @@
 
 
                 <article id="agenda-tarefa" hidden>
-                    <h2>Agenda da tarefa</h2>
+                    <h2>Agenda</h2>
                     <div class="agendaTarefas">
                         <div class="calendar"></div>
 
@@ -87,10 +87,10 @@
                 <h2>Rascunhos</h2>
                 <h3>Organize duas ideias nos campos abaixos</h3>
 
-                <!-- 
-                    Os campos de rascunhos devem ser criados com o JS dentro da div: rascunhos. 
-                 -->
                  <div class="rascunhos">
+                        <!-- 
+                            Os campos de rascunhos devem ser criados com o JS dentro da div: rascunhos. 
+                        -->
                  </div>
             </section>
 
@@ -99,25 +99,20 @@
                 <h3>Pergunte a nossa inteligência Artificial integrada</h3>
 
                     <form id="form-ia" class="inteligenciaArtificial">
-                        <label for="Prompt">O que você quer saber sobre esta tarefa?</label>
+                        <label for="prompt">O que você quer saber sobre esta tarefa?</label>
 
                         <input
                             type="text"
                             id="prompt"
+                            class="prompt"
                             placeholder="Ex.: Como dividir o estudo entre os dias marcados?"
                             minlength="20"
                             maxlength="1000"
                             required
                         >
 
-                        <button type="submit">Perguntar à IA</button>
+                        <button type="submit" class="btn-IA">Perguntar à IA</button>
                     </form>
-
-                    <p>
-                        Ao perguntar, você envia ao Puter a pergunta, o título, a descrição
-                        e os dias marcados desta tarefa.
-                    </p>
-
                 <div class="resposta" role="status"></div>
             </section>
         </main>
