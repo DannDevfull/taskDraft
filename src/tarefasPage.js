@@ -47,26 +47,9 @@ if (comparandoTarefas){
     status.appendChild(titleN3.cloneNode(true));
 }else{
     let paragrafo = document.createElement("p");
-    paragrafo.textContent = "tarefa não encontrada!"
+    paragrafo.textContent = "tarefa não encontrada!";
     containerLayout.appendChild(paragrafo);
 }
-
-
-
-// Mudar tema
-const themaChange = document.querySelector(".change-theme");
-let icon = document.querySelector("#icon");
-themaChange.addEventListener("click", () =>{
-    document.body.classList.toggle("light-theme");
-
-    if(document.body.classList == "dark-theme"){
-        icon.classList = "fa-solid fa-sun";
-    }else{
-        icon.classList ="fa-solid fa-moon";
-    }
-})
-
-
 
 
 // Aplicando o calendário no projeto
@@ -216,4 +199,84 @@ formIA.addEventListener("submit", async (evento) =>{
 
 
 
+// Possibilitando a criação de "Subtarefas"
+const addtarefas = document.querySelector(".btnTask");
+const formTask = document.querySelector("#formTarefa");
+const overlay = document.querySelector("#overlay");
+const enviarForm =document.querySelector(".btn-form");
 
+
+// O que acontece ao clicar em adicionar mais tarefas
+addtarefas.addEventListener("click", () =>{
+    formTask.style.display = "block";
+    overlay.classList.remove("oculto");
+})
+
+
+// O que acontece ao clicar quando se cria a nova tarefa
+// O objeto será salvo no LocalStorage
+enviarForm.addEventListener("click",(evento) =>{
+    evento.preventDefault();
+
+    const textoSubTarefa = document.querySelector("#subtarefa").value.trim();
+    const prioridade = document.querySelector("#taskPrioridade").value;
+    const dataTarefas = document.querySelector("#dateTask").value;
+
+    const subtarefas = {
+        id: date.now(),
+        texto: textoSubTarefa,
+        prioridade: prioridade,
+        data: dataTarefas,
+    }
+
+    comparandoTarefas.subtarefas.push(subtarefas);
+
+
+    formTask.hidden = true;
+    overlay.classList.add("oculto");
+})
+
+// Permitindo fechar o formulário ao clicar fora dele
+overlay.addEventListener("click", (evento) =>{
+    if(evento.target === overlay){
+        overlay.classList.add("oculto");
+        addtarefas.focus();
+    }
+})
+
+
+
+
+if(comparandoTarefas && !comparandoTarefas.subtarefas){
+    comparandoTarefas.subtarefas = [];
+}
+
+function salvarLista(){
+    localStorage.getItem("listaTarefas", listaEmTexto);
+    const listaEmTexto = JSON.stringify(listaObjetos);
+}
+
+
+function RenderizarSubTarefa(subtarefa){
+    
+}
+
+
+
+
+
+
+
+
+// Mudar tema
+const themaChange = document.querySelector(".change-theme");
+let icon = document.querySelector("#icon");
+themaChange.addEventListener("click", () =>{
+    document.body.classList.toggle("light-theme");
+
+    if(document.body.classList == "dark-theme"){
+        icon.classList = "fa-solid fa-sun";
+    }else{
+        icon.classList ="fa-solid fa-moon";
+    }
+})

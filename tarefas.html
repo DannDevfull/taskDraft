@@ -31,19 +31,31 @@
 
                 <div class="cards">
                     <div class="card">
-                        <i class="fa-solid fa-list-check"></i>
+                        <div class="iconStatus">
+                            <span class="number" data-status="Total">0</span>
+                            <i class="fa-solid fa-list-check"></i>
+                        </div>
                         <p>Total de tarefas</p>
                     </div>
                     <div class="card">
-                        <i class="fa-regular fa-circle"></i>
+                        <div class="iconStatus">
+                            <span class="number" data-status="Pendente">0</span>
+                            <i class="fa-regular fa-circle"></i>
+                        </div>
                         <p>A fazer</p>
                     </div>
                     <div class="card">
-                        <i class="fa-regular fa-clock"></i>
+                        <div class="iconStatus">
+                            <span class="number" data-status="Em andamento">0</span>
+                            <i class="fa-regular fa-clock"></i>
+                        </div>
                         <p>Em andamento</p>
                     </div>
                     <div class="card">
-                        <i class="fa-solid fa-clipboard-check"></i>
+                        <div class="iconStatus">
+                           <span class="number" data-status="Concluídas">0</span>
+                            <i class="fa-solid fa-clipboard-check"></i>
+                        </div>
                         <p>Concluídas</p>
                     </div>
                 </div>
@@ -53,6 +65,29 @@
                 <div class="addTask">
                     <h2>Minhas Tarefas</h2>
                     <button class="btnTask">Adicionar mais tarefas</button>
+                    
+                </div>
+
+                <div id="overlay" class="oculto">
+                    <form action="" id="formTarefa" hidden>
+                        <label for="subtarefa">Adicione suas tarefas</label>
+                        <input
+                            type="text"
+                            id="subtarefa"
+                            placeholder="Qual tarefa deseja adicionar?"
+                            minlength="10"
+                            maxlength="500"
+                            required
+                        >
+                        <label for="taskPrioridade">Selecione o nível de prioridade</label>
+                        <select name="prioridade" id="taskPrioridade" required>
+                            <option>Baixa</option>
+                            <option>Média</option>
+                            <option>Alta</option>
+                        </select>
+                        <input type="date" id="dateTask">
+                        <button type="submit" class="btn-form">Adicionar Tarefa</button>
+                    </form>
                 </div>
 
                 <div class="createdTasks">

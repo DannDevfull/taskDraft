@@ -159,6 +159,15 @@ section{
         text-align: center;
         height: auto;
         background-color: var(--Bg-color);
+
+        & .iconStatus{
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+        }
+
     }
 
 }
@@ -178,6 +187,60 @@ section{
     font-family: var(--font-corm);
     font-size: 1.6rem;
   
+
+    & .btnTask{
+        display: flex;
+        justify-content: center;
+        align-items: end;
+        border-bottom: 1px solid var(--text-color);
+        background-color: transparent;
+        color: var(--text-color);
+        font-family: var(--font-man);
+        font-weight: 500;
+        cursor: pointer;
+        transition: 0.3s ease;
+    }
+
+    & .btnTask:hover{
+        color: var(--high);
+        font-weight: 700;
+        border-bottom: 1px solid var(--high);
+    }
+
+
+}
+
+#overlay.oculto{
+    display: none;
+}
+
+#overlay{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+ #formTarefa{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 50%;
+  height: auto;
+  margin: auto;
+  border-radius: 10px;
+  padding:1rem;
+  gap: 1rem;
+  background-color: var(--color-chat-Ia);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
 }
 
 
