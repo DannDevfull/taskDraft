@@ -223,17 +223,22 @@ enviarForm.addEventListener("click",(evento) =>{
     const dataTarefas = document.querySelector("#dateTask").value;
 
     const subtarefas = {
-        id: date.now(),
+        id: Date.now(),
         texto: textoSubTarefa,
         prioridade: prioridade,
         data: dataTarefas,
+        status: "Pendente",
     }
 
     comparandoTarefas.subtarefas.push(subtarefas);
 
-
+    
     formTask.hidden = true;
     overlay.classList.add("oculto");
+
+    RenderizarSubTarefa(subtarefas);
+    atualizarStatusCards();
+    salvarLista();
 })
 
 // Permitindo fechar o formulário ao clicar fora dele
@@ -241,6 +246,7 @@ overlay.addEventListener("click", (evento) =>{
     if(evento.target === overlay){
         overlay.classList.add("oculto");
         addtarefas.focus();
+        salvarLista();
     }
 })
 
@@ -251,15 +257,96 @@ if(comparandoTarefas && !comparandoTarefas.subtarefas){
     comparandoTarefas.subtarefas = [];
 }
 
-function salvarLista(){
-    localStorage.getItem("listaTarefas", listaEmTexto);
-    const listaEmTexto = JSON.stringify(listaObjetos);
-}
-
 
 function RenderizarSubTarefa(subtarefa){
+    // Criando as Subtarefas
+    const createdTask = document.querySelector(".createdTasks");
+    const article = document.createElement("article");
+    const titleN3 = document.createElement("h3");
+    const prioridade = document.createElement("p");
+    const status = document.createElement("select");
+    const option = document.createElement("option");
+    const optionTwo = document.createElement("option");
+    const optionThree = document.createElement("option");
+    const buttonEx = document.createElement("button");
+
+    titleN3.textContent = subtarefa.texto;
+    option.textContent = "Pendente";
+    optionTwo.textContent = "Em andamento";
+    optionThree.textContent = "Concluídas";
+    prioridade.textContent = subtarefa.prioridade;
+    buttonEx.textContent = "Excluir tarefa";
+
+    // Possibilitando e atualizando as opções de status
+    status.appendChild(option);
+    status.appendChild(optionTwo);
+    status.appendChild(optionThree);
+    status.value = subtarefa.status;
+
+    status.addEventListener("change", () =>{
+        subtarefa.status = status.value;
+        atualizarStatusCards();
+        salvarLista();
+    })
+
+    // Excluir tarefa
+    buttonEx.addEventListener("click", () => {
+        article.remove();
+
+        salvarLista();
+
+    })
+
+
+
+
+    article.appendChild(titleN3);
+    article.appendChild(status);
+    article.appendChild(prioridade);
+    article.appendChild(buttonEx);
+
+    createdTask.appendChild(article);
+
+    salvarLista();
+
+
+    // Criando os Racunhos
+
     
+
+
+
 }
+
+
+listaObjetos.forEach((tarefa) => {
+    RenderizarSubTarefa(tarefa);
+});
+
+
+function salvarLista(){
+    const listaEmTexto = JSON.stringify(listaObjetos);
+    localStorage.setItem("listaTarefas", listaEmTexto);
+}
+
+
+
+// Contabilizando as tarefas concluídas, pendentes, am andamento e o total
+function atualizarStatusCards(){
+    const totalTarefas = document.querySelector('[data-status="Total"]');
+    const pendente = document.querySelector('[data-status="Pendente"]');
+    const andamento = document.querySelector('[data-status="Em andamento"]');
+    const concluídas = document.querySelector('[data-status="Concluídas"]');
+
+    totalTarefas.textContent = comparandoTarefas.subtarefas.length;
+
+    pendente.textContent = comparandoTarefas.subtarefas.filter(item => item.status === "Pendente").length;
+
+    andamento.textContent = comparandoTarefas.subtarefas.filter(item => item.status === "Em andamento").length;
+
+    concluídas.textContent = comparandoTarefas.subtarefas.filter(item => item.status === "Concluídas").length;
+
+} 
 
 
 

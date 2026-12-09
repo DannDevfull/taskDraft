@@ -243,6 +243,15 @@ section{
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
 }
 
+.createdTasks{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    height: auto;
+    margin-bottom: 10rem;
+
+}
+
 
 
 #agenda-tarefa {
