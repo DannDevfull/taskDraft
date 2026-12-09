@@ -216,29 +216,34 @@ addtarefas.addEventListener("click", () =>{
 // O que acontece ao clicar quando se cria a nova tarefa
 // O objeto será salvo no LocalStorage
 enviarForm.addEventListener("click",(evento) =>{
-    evento.preventDefault();
-
     const textoSubTarefa = document.querySelector("#subtarefa").value.trim();
     const prioridade = document.querySelector("#taskPrioridade").value;
     const dataTarefas = document.querySelector("#dateTask").value;
 
-    const subtarefas = {
-        id: Date.now(),
-        texto: textoSubTarefa,
-        prioridade: prioridade,
-        data: dataTarefas,
-        status: "Pendente",
+    if(textoSubTarefa == ""){
+        alert("O campo está vazio. Preencha-o e tente novamente");
+    }else{
+        evento.preventDefault();
+        const subtarefas = {
+            id: Date.now(),
+            texto: textoSubTarefa,
+            prioridade: prioridade,
+            data: dataTarefas,
+            status: "Pendente",
+        }
+    
+        comparandoTarefas.subtarefas.push(subtarefas);
+    
+        
+        formTask.hidden = true;
+        overlay.classList.add("oculto");
+    
+        RenderizarSubTarefa(subtarefas);
+        formTask.reset();
+        atualizarStatusCards();
+        salvarLista();
     }
 
-    comparandoTarefas.subtarefas.push(subtarefas);
-
-    
-    formTask.hidden = true;
-    overlay.classList.add("oculto");
-
-    RenderizarSubTarefa(subtarefas);
-    atualizarStatusCards();
-    salvarLista();
 })
 
 // Permitindo fechar o formulário ao clicar fora dele
@@ -251,10 +256,27 @@ overlay.addEventListener("click", (evento) =>{
 })
 
 
+// Criando as áreas de textos
+const CampoTexto = document.querySelector(".btn-rascunho");
+CampoTexto.addEventListener("click", (button) => {
+    novoRascunho = {
+        id: Date.now(),
+        texto: "",
+    }
+    comparandoTarefas.rascunhos.push(novoRascunho);
+    RenderizarRascunhos(novoRascunho);
+    salvarLista();
+})
+
+
 
 
 if(comparandoTarefas && !comparandoTarefas.subtarefas){
     comparandoTarefas.subtarefas = [];
+}
+
+if(comparandoTarefas && !comparandoTarefas.rascunhos){
+    comparandoTarefas.rascunhos = [];
 }
 
 
@@ -277,6 +299,7 @@ function RenderizarSubTarefa(subtarefa){
     prioridade.textContent = subtarefa.prioridade;
     buttonEx.textContent = "Excluir tarefa";
 
+
     // Possibilitando e atualizando as opções de status
     status.appendChild(option);
     status.appendChild(optionTwo);
@@ -289,12 +312,21 @@ function RenderizarSubTarefa(subtarefa){
         salvarLista();
     })
 
+
     // Excluir tarefa
     buttonEx.addEventListener("click", () => {
         article.remove();
+        const indice = comparandoTarefas.subtarefas.findIndex((subtarefas) =>{
+            return subtarefas.id === subtarefa.id;
+        });
 
+        if(indice != -1){
+            comparandoTarefas.subtarefas.splice(indice, 1);
+        }else{
+            console.log("Indíce -1 encontrado");
+        }
+        atualizarStatusCards();
         salvarLista();
-
     })
 
 
@@ -308,30 +340,40 @@ function RenderizarSubTarefa(subtarefa){
     createdTask.appendChild(article);
 
     salvarLista();
+}
 
 
-    // Criando os Racunhos
+function RenderizarRascunhos(rascunhos){
+    const areaCreated = document.querySelector(".rascunhos");
+    const CampoDeTexto = document.createElement("textarea");
 
-    
+    CampoDeTexto.classList.add("ideias");
+    CampoDeTexto.value =  rascunhos.texto;
+    salvarLista();
+
+    areaCreated.appendChild(CampoDeTexto);
 
 
 
 }
 
-
-listaObjetos.forEach((tarefa) => {
-    RenderizarSubTarefa(tarefa);
-});
+// Protegendo a chamada com o if
+if(comparandoTarefas){
+    comparandoTarefas.subtarefas.forEach((tarefa) => {
+        RenderizarSubTarefa(tarefa);
+    });
+    atualizarStatusCards();
+}
 
 
 function salvarLista(){
     const listaEmTexto = JSON.stringify(listaObjetos);
-    localStorage.setItem("listaTarefas", listaEmTexto);
+    localStorage.setItem("ListaTarefas", listaEmTexto);
 }
 
 
 
-// Contabilizando as tarefas concluídas, pendentes, am andamento e o total
+// Contabilizando as tarefas concluídas, pendentes, em andamento e o total
 function atualizarStatusCards(){
     const totalTarefas = document.querySelector('[data-status="Total"]');
     const pendente = document.querySelector('[data-status="Pendente"]');

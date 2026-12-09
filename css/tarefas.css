@@ -126,7 +126,7 @@ section{
     width: 90%;
     height: auto;
     margin: auto;
-    margin-bottom: 250px;
+    margin-bottom: 160px;
 }
 
 
@@ -141,7 +141,6 @@ section{
 .description{
    font-family: var(--font-corm);
    font-size: 1.6rem;
-  
    margin-top: 3rem;
 }
 
@@ -344,20 +343,49 @@ section{
     display: flex;
     flex-direction: column;
     align-items: start;
+    height: auto;
     font-family: var(--font-corm);
 
-    & h2{
-        font-size: 1.8rem;
+    & .heading{
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        width: 100%;
+        
+        & h2{
+            font-size: 1.8rem;
+        }
+        & h3{
+            font-weight: 100;
+        }
+
+        & .btn-rascunho{
+            display: flex;
+            justify-content: center;
+            align-items: end;
+            border-bottom: 1px solid var(--text-color);
+            background-color: transparent;
+            color: var(--text-color);
+            font-family: var(--font-man);
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        & .btn-rascunho:hover{
+            color: var(--high);
+            font-weight: 700;
+            border-bottom: 1px solid var(--high);
+        }
     }
-    & h3{
-        font-weight: 100;
-    }
+
 }
 
 div.rascunhos{
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
+    height: auto;
 }
 
 
