@@ -208,7 +208,6 @@ const enviarForm =document.querySelector(".btn-form");
 
 // O que acontece ao clicar em adicionar mais tarefas
 addtarefas.addEventListener("click", () =>{
-    formTask.style.display = "block";
     overlay.classList.remove("oculto");
 })
 
@@ -235,7 +234,6 @@ enviarForm.addEventListener("click",(evento) =>{
         comparandoTarefas.subtarefas.push(subtarefas);
     
         
-        formTask.hidden = true;
         overlay.classList.add("oculto");
     
         RenderizarSubTarefa(subtarefas);

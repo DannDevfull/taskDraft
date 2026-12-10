@@ -8,6 +8,8 @@
     --texto-light: #111111;
     --Ouro-destaque-dark: #a88440;
     --destaque-light: #D9541E;
+    --destaque-light-gradiente:#5a2612;
+    --destaque-ouro-dark-gradiente:#4b3a1b;
     --superficie-cartao: #fff;
     --color-place-light-theme: #ffffff81; 
     --color-place-dark-theme: #00000081; 
@@ -22,6 +24,7 @@
     --Bg-color:var(--plano-fundo-dark);
     --text-color:var(--texto-dark);
     --high: var(--Ouro-destaque-dark);
+    --high-gradiente:var(--destaque-ouro-dark-gradiente);
     --cards:var(--superficie-cartao);
     --text-color-dark:var(--texto-light);
     --color-placeHolder:var(--color-place-dark-theme);
@@ -35,6 +38,7 @@
     --text-color: var(--texto-light);
     --text-color-dark:var(--superficie-cartao);
     --high: var(--destaque-light);
+    --high-gradiente:var(--destaque-light-gradiente);
     --cards: var(--texto-light);
     --color-placeHolder:var(--color-place-light-theme);
     --color-chat-Ia:var(--color-card-IA-light);
@@ -48,6 +52,7 @@
     outline: none;
     list-style: none;
     text-decoration: none;
+    outline: none;
     box-sizing: border-box;
 }
 
@@ -62,6 +67,7 @@ header{
     flex-direction: row;
     justify-content: space-between;
     width: 92%;
+    max-width: 1920px;
     margin: auto;
     padding: 3rem 0 2rem;
     border-bottom: 1px solid var(--text-color);
@@ -124,9 +130,10 @@ h1{
 /* Estilização geral das seções da aplicação */
 section{
     width: 90%;
+    max-width: 1920px;
     height: auto;
     margin: auto;
-    margin-bottom: 160px;
+    margin-bottom: 100px;
 }
 
 
@@ -153,10 +160,21 @@ section{
     margin: 3.6rem;
 
     & .card{
-        padding: 2rem 2rem;
-        border-radius: 10px;
-        text-align: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: start;
+        border: 1px solid transparent;
+        background: 
+            linear-gradient(var(--Bg-color),var(--Bg-color)) padding-box,
+            linear-gradient(to right, var(--high), var(--high-gradiente)), border-box;
+        ;
+        width: 50%;
+        max-width: 300px;
         height: auto;
+        border-radius: 1rem;
+        padding: 2rem 2rem;
+        text-align: center;
         background-color: var(--Bg-color);
 
         & .iconStatus{
@@ -165,6 +183,15 @@ section{
             justify-content: center;
             align-items: center;
             gap: 1rem;
+            font-size: 1rem;
+            font-family: var(--font-man);
+        }
+        & .number{
+           font-family: var(--font-man);
+           font-weight: 700;
+           font-size: 2.2rem;
+           color: var(--high);
+           
         }
 
     }
@@ -222,32 +249,195 @@ section{
     background-color: rgba(0, 0, 0, 0.6);
     z-index: 9999;
     display: flex;
-    flex-direction: column;
     justify-content: center;
-    align-items: center;
+}
+#formTarefa{
+ display: flex;
+ flex-direction: column;
+ justify-content: center;
+ align-items: center;
+ width: 50%;
+ height: auto;
+ max-height:40rem;
+ overflow-y: auto;
+ overscroll-behavior: contain;
+ margin: auto;
+ border-radius: 2rem;
+ padding:4rem;
+ gap: 1rem;
+ background-color: var(--Bg-color);
+ box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+
+    & .headerForm{
+        display: flex;
+        flex-direction: row;
+        width: 100%;
+        border-bottom: 1px solid gray;
+        font-size: 1.6rem;
+        font-weight: 700;
+
+    }
+    & label{
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        width: 100%;
+        font-family: var(--font-man);
+        font-size:1rem;
+        font-weight: 700;
+    }
+
+    & input{
+        width: 100%;
+        height: auto;
+        text-align: center;
+        padding: 1.5rem 1rem;
+        border-radius: 0.8rem;
+        background-color: var(--color-chat-Ia);
+        color: var(--text-color);
+        margin-bottom: 4rem;
+        cursor: pointer;
+    }
+    & input::placeholder{
+        color: var(--color-placeHolder);
+        font-weight: 700;
+        font-size: 1rem;
+    }
+
+    /* Libera a estilização completa do select e da lista suspensa */
+    select,
+    ::picker(select){
+        appearance: base-select;
+    }
+
+    & select{
+        width: 100%;
+        height: auto;
+        padding: 1.5rem 1rem;
+        border-radius: 0.8rem;
+        background-color: var(--color-chat-Ia);
+        color: var(--text-color);
+        margin-bottom:4rem;
+        cursor: pointer;
+       
+    }
+    & ::picker(select){
+        background-color: var(--color-chat-Ia);
+        color: var(--text-color);
+        border: none;
+        margin-top: 6px;
+        border-radius: 1rem;
+        padding: 1rem;
+        font-size: 0.9rem;
+        font-weight: 100;
+        cursor: pointer;
+        transition: 0.3s ease;
+    }
+
+    & select option:hover{
+        background-color: var(--color-placeHolder);
+        color: var(--text-color);
+        border-radius: 1rem;
+        padding: 0.6rem;
+    }
+
+    & .btn-form{
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        padding: 1rem;
+        border-radius: 0.8rem;
+        color: var(--text-color);
+        border: 1px solid transparent;
+        background: 
+            linear-gradient(var(--Bg-color),var(--Bg-color)) padding-box,
+            linear-gradient(to right, var(--high), var(--high-gradiente)), border-box;
+        ;
+        font-size: 0.8rem;
+        font-weight: 300;
+        font-family: var(--font-man);
+        cursor: pointer;
+        transition: 0.3s ease;
+    }
+    & .btn-form:hover{
+        font-weight: 700;
+    }
 }
 
- #formTarefa{
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  width: 50%;
-  height: auto;
-  margin: auto;
-  border-radius: 10px;
-  padding:1rem;
-  gap: 1rem;
-  background-color: var(--color-chat-Ia);
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-}
 
 .createdTasks{
     display: flex;
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
+    width: 100%;
     height: auto;
     margin-bottom: 10rem;
+    gap: 4rem;
+
+    & article{
+        display: flex;
+        flex-direction: column;
+        max-width: 16%;
+        width: 20%;
+        max-width: 300px;
+        height: auto;
+        padding: 2rem;
+        border-radius: 1rem;
+        border: 1px solid transparent;
+        background: 
+            linear-gradient(var(--Bg-color),var(--Bg-color)) padding-box,
+            linear-gradient(to right, var(--high), var(--high-gradiente)), border-box;
+        ;
+        text-align: center;
+        gap: 1.8rem;
+        
+            & h3{
+               font-family: var(--font-man);
+               font-size: 1.4rem;
+               font-weight: 400;
+            }
+
+            & select{
+                text-align: center;
+                background-color: var(--cards);
+                color: var(--text-color-dark);
+                border-radius: 10px;
+                height: 1.6rem;
+                transition: 0.3s ease;
+                cursor: pointer;
+            }
+            & select:hover{
+                background-color: var(--high);
+                color:var(--text-color);
+                font-weight: 600;
+            }
+
+            & p{
+                font-family: var(--font-man);
+                font-size: 1.6rem;
+                font-weight: 700;
+            }
+
+            & button{
+                font-size:1.2rem;
+                font-weight: 300;
+                font-family:var(--font-man);
+                background-color: transparent;
+                border-bottom: 1px solid var(--text-color);
+                border-radius: 4px;
+                color: var(--text-color);
+                transition: 0.3s ease;
+                cursor: pointer;
+            }
+            & button:hover{
+                color: var(--high);
+                border-bottom: 1px solid var(--high);
+                font-weight: 600;
+
+            }
+    }
 
 }
 
@@ -486,10 +676,11 @@ footer .logo{
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 1rem;
     width: 90%;
+    max-width: 1920px;
     margin: auto;
     padding: 1rem;
+    gap: 1rem;
     border-top: 1px solid var(--text-color);
 
     & p{

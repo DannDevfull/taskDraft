@@ -32,31 +32,31 @@
                 <div class="cards">
                     <div class="card">
                         <div class="iconStatus">
-                            <span class="number" data-status="Total">0</span>
                             <i class="fa-solid fa-list-check"></i>
+                            <p>Total de tarefas</p>
                         </div>
-                        <p>Total de tarefas</p>
+                        <span class="number" data-status="Total">0</span>
                     </div>
                     <div class="card">
                         <div class="iconStatus">
-                            <span class="number" data-status="Pendente">0</span>
                             <i class="fa-regular fa-circle"></i>
+                            <p>A fazer</p>
                         </div>
-                        <p>A fazer</p>
+                        <span class="number" data-status="Pendente">0</span>
                     </div>
                     <div class="card">
                         <div class="iconStatus">
-                            <span class="number" data-status="Em andamento">0</span>
                             <i class="fa-regular fa-clock"></i>
+                            <p>Em andamento</p>
                         </div>
-                        <p>Em andamento</p>
+                        <span class="number" data-status="Em andamento">0</span>
                     </div>
                     <div class="card">
                         <div class="iconStatus">
-                           <span class="number" data-status="Concluídas">0</span>
                             <i class="fa-solid fa-clipboard-check"></i>
+                            <p>Concluídas</p>
                         </div>
-                        <p>Concluídas</p>
+                        <span class="number" data-status="Concluídas">0</span>
                     </div>
                 </div>
             </section>
@@ -69,8 +69,9 @@
                 </div>
 
                 <div id="overlay" class="oculto">
-                    <form action="" id="formTarefa" hidden>
-                        <label for="subtarefa">Adicione suas tarefas</label>
+                    <form action="" id="formTarefa">
+                        <header class="headerForm">Adicione suas tarefas</header>
+                        <label for="subtarefa">tarefas</label>
                         <input
                             type="text"
                             id="subtarefa"
@@ -81,10 +82,11 @@
                         >
                         <label for="taskPrioridade">Selecione o nível de prioridade</label>
                         <select name="prioridade" id="taskPrioridade" required>
-                            <option>Baixa</option>
-                            <option>Média</option>
-                            <option>Alta</option>
+                            <option>prioridade: Baixa</option>
+                            <option>Prioridade: Média</option>
+                            <option>Prioridade: Alta</option>
                         </select>
+                        <label for="dateTask">Data para término</label>
                         <input type="date" id="dateTask">
                         <button type="submit" class="btn-form">Adicionar Tarefa</button>
                     </form>
