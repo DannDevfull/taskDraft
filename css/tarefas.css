@@ -13,7 +13,7 @@
     --superficie-cartao: #fff;
     --color-place-light-theme: #ffffff81; 
     --color-place-dark-theme: #00000081; 
-    --color-card-IA-light: #18171769;
+    --color-card-IA-light: #bbb5b5;
     --color-card-IA-dark: #324766fd;
     --font-corm: "Cormorant Garamond", serif;
     --font-man:  "Manrope", sans-serif;
@@ -258,7 +258,7 @@ section{
  align-items: center;
  width: 50%;
  height: auto;
- max-height:40rem;
+ max-height:34rem;
  overflow-y: auto;
  overscroll-behavior: contain;
  margin: auto;
@@ -291,11 +291,11 @@ section{
         width: 100%;
         height: auto;
         text-align: center;
-        padding: 1.5rem 1rem;
+        padding: 1rem;
         border-radius: 0.8rem;
         background-color: var(--color-chat-Ia);
         color: var(--text-color);
-        margin-bottom: 4rem;
+        margin-bottom: 2rem;
         cursor: pointer;
     }
     & input::placeholder{
@@ -313,11 +313,11 @@ section{
     & select{
         width: 100%;
         height: auto;
-        padding: 1.5rem 1rem;
+        padding: 1rem;
         border-radius: 0.8rem;
         background-color: var(--color-chat-Ia);
         color: var(--text-color);
-        margin-bottom:4rem;
+        margin-bottom:2rem;
         cursor: pointer;
        
     }
@@ -327,6 +327,7 @@ section{
         border: none;
         margin-top: 6px;
         border-radius: 1rem;
+        border: 1px solid gray;
         padding: 1rem;
         font-size: 0.9rem;
         font-weight: 100;
