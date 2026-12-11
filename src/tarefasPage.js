@@ -257,11 +257,11 @@ overlay.addEventListener("click", (evento) =>{
 // Criando as áreas de textos
 const CampoTexto = document.querySelector(".btn-rascunho");
 CampoTexto.addEventListener("click", (button) => {
-    novoRascunho = {
+    const novoRascunho = {
         id: Date.now(),
         texto: "",
     }
-    comparandoTarefas.rascunhos.push(novoRascunho);
+    comparandoTarefas.novoRascunho.push(novoRascunho);
     RenderizarRascunhos(novoRascunho);
     salvarLista();
 })
@@ -273,8 +273,8 @@ if(comparandoTarefas && !comparandoTarefas.subtarefas){
     comparandoTarefas.subtarefas = [];
 }
 
-if(comparandoTarefas && !comparandoTarefas.rascunhos){
-    comparandoTarefas.rascunhos = [];
+if(comparandoTarefas && !comparandoTarefas.novoRascunho){
+    comparandoTarefas.novoRascunho = [];
 }
 
 
@@ -342,18 +342,52 @@ function RenderizarSubTarefa(subtarefa){
 
 
 function RenderizarRascunhos(rascunhos){
+    const article = document.createElement("article");
     const areaCreated = document.querySelector(".rascunhos");
     const CampoDeTexto = document.createElement("textarea");
+    const buttonDelete = document.createElement("button");
+
+    buttonDelete.classList.add("delete-btn");
+    buttonDelete.textContent = "Excluir Rascunho";
 
     CampoDeTexto.classList.add("ideias");
-    CampoDeTexto.value =  rascunhos.texto;
+    CampoDeTexto.value = rascunhos.texto;
+
+    CampoDeTexto.addEventListener("input", () =>{
+        rascunhos.texto = CampoDeTexto.value;
+        salvarLista();
+    });
+
     salvarLista();
+    article.appendChild(CampoDeTexto);
+    article.appendChild(buttonDelete);
+    areaCreated.appendChild(article);
 
-    areaCreated.appendChild(CampoDeTexto);
 
+    // Excluindo tarefa
+    buttonDelete.addEventListener("click", ()=>{
+        article.remove();
+        const indice = comparandoTarefas.novoRascunho.findIndex((rascunho) =>{
+            return rascunho.id === rascunhos.id;
+        });
 
+        if(indice != -1){
+            comparandoTarefas.novoRascunho.splice(indice, 1);
+        }else{
+            console.log("Indíce -1 encontrado");
+        }
+        salvarLista();
+    })
 
 }
+if(comparandoTarefas){
+    comparandoTarefas.novoRascunho.forEach((rascunhos) =>{
+        RenderizarRascunhos(rascunhos);
+    })
+}
+
+
+
 
 // Protegendo a chamada com o if
 if(comparandoTarefas){
