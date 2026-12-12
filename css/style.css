@@ -289,7 +289,7 @@ main .hero{
                 outline-offset: 2px;
             }
 
-            & .editor-delete{
+            & .editor-delete:not([hidden]){
                display: flex;
                flex-direction: column;
                justify-content: center;
@@ -389,7 +389,7 @@ footer{
         font-size: 1rem;   
     }
 
-    .linha-tarefa .editor-delete p{
+    .linha-tarefa .editor-delete:not([hidden]){
        font-size: 0.8rem;
     }
 }

@@ -80,8 +80,8 @@ function renderizarTarefa(tarefa) {
         }
     });
 
-    
-    // Oferecendo mais segunrança aoo excluir uma tarefa
+
+    // Oferecendo mais segunrança ao excluir uma tarefa
     excluir.addEventListener("click", () => {
         if(editorDelete.hidden == true){
             editorDelete.hidden = false;
