@@ -108,7 +108,7 @@ form.addEventListener('submit', function(evento){
 
         if(descricao.length < 4 || !descricao){
             alert("Texto inválido ou Vazio. Por favor, verifique e tente novamente!");
-            
+
             return;
         }
 
@@ -120,7 +120,7 @@ form.addEventListener('submit', function(evento){
         renderizarTarefa(tarefas);  //Esse argumento é o meu objeto acima
        
         // Depois que o programa executar essa série de passos, o valor do input recebe vazio novamente
-        form.value = "";
+        form.reset();
 });
 
     
