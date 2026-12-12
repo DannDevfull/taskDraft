@@ -374,8 +374,7 @@ footer{
 
 }
 
-
-@media(max-width: 375px) {
+@media(max-width: 380px) {
      header .menu .double-edge .rotulo{
         font-size: 1rem;   
     }
