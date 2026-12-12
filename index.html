@@ -21,24 +21,28 @@
             </div>
           
             
-            <fieldset class="menu">
-                <div class="double-edge">
-                    <label for="text" class="rotulo">Descreva a sua tarefa no campo abaixo</label>
-                    <input
-                        required
-                        type="text"
-                        placeholder="O que precisar ser feito hoje?"
-                        id="text"
-                        minlength="4"
-                        maxlength="100"
-                        size="30px"
-                     >
-                </div>
-                 <button class="btn">
-                    <i class="fa-solid fa-plus"></i>
-                    Adicionar tarefa
-                 </button>
-            </fieldset>
+            <form class="formulario">
+                <fieldset class="menu">
+                    <div class="double-edge">
+                        <label for="text" class="rotulo">
+                            Descreva a sua tarefa abaixo
+                        </label>
+                        <input
+                            required
+                            type="text"
+                            placeholder="O que precisa ser feito hoje?"
+                            id="text"
+                            minlength="4"
+                            maxlength="100"
+                            size="30px"
+                         >
+                    </div>
+                     <button class="btn">
+                        <i class="fa-solid fa-plus"></i>
+                        Adicionar tarefa
+                     </button>
+                </fieldset>
+            </form>
 
             <div class="taskPlus">
                 <h2>Tarefas adicionadas</h2>
@@ -56,18 +60,24 @@
             <div class="linha-tarefa">
                 <p class="descricao-tarefa"></p>
                 <div class="titletask">
-                    <a class="initTask"></a>
-                    <button type="button" class="editar-titulo">Editar</button>
+                    <div>
+                        <a class="initTask"></a>
+                        <i class="fa-solid fa-arrow-turn-up"></i>
+                    </div>
+                    <p class="open">Entrar</p>
                 </div>
                 <form class="editor-titulo" hidden>
                     <input type="text" aria-label="Título da tarefa" required
-                           pattern=".*\S.*" title="Digite ao menos um caractere além de espaços.">
+                    pattern=".*\S.*" title="Digite ao menos um caractere além de espaços.">
                     <div>
                         <button type="submit">Salvar</button>
                         <button type="button" class="cancelar-edicao">Cancelar</button>
                     </div>
                 </form>
-                <button type="button" class="excluir-tarefa">Excluir</button>
+                <div>
+                    <button type="button" class="editar-titulo">Editar</button>
+                    <button type="button" class="excluir-tarefa">Excluir</button>
+                </div>
             </div>
         </template>
 

@@ -142,8 +142,8 @@ formIA.addEventListener("submit", async (evento) =>{
     // Recebe o valor de texto sem espaços vazios
     const pergunta = campo.value.trim();
 
-    if(pergunta.length < 20){
-        saida.textContent = "Escreva pelo menos 20 caracteres.";
+    if(pergunta.length < 10){
+        saida.textContent = "Escreva pelo menos 10 caracteres.";
         return;
     }
 

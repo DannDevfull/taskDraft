@@ -1,4 +1,5 @@
 const btn = document.querySelector('.btn');
+const form = document.querySelector('.formulario')
 const textRecebido = document.querySelector('#text');
 const tasksArticle = document.querySelector('.tasks');
 const buttonTheme = document.querySelector('.change-theme');
@@ -95,34 +96,43 @@ listaObjetos.forEach((tarefa) => {
 })
 
 
-btn.addEventListener('click', function(){
-
-    if(textRecebido.value.trim() == ""){
-        alert("Texto inválido ou Vazio. Por favor, verifique e tente novamente!");
-    }else{
-
+form.addEventListener('submit', function(evento){
+    evento.preventDefault();
         const tarefas = {
             id: Date.now(),
             titulo: "Sem título",
             descricao: textRecebido.value,
         };
 
+        const descricao = textRecebido.value.trim();
+
+        if(descricao.length < 4 || !descricao){
+            alert("Texto inválido ou Vazio. Por favor, verifique e tente novamente!");
+            
+            return;
+        }
+
         listaObjetos.push(tarefas);
+
         salvarTarefas();
-
-
 
         // Chamando minha função que renderizará toda a lógica desta interface
         renderizarTarefa(tarefas);  //Esse argumento é o meu objeto acima
        
-
-
         // Depois que o programa executar essa série de passos, o valor do input recebe vazio novamente
-        textRecebido.value = "";
-
-    };
-    
+        form.value = "";
 });
+
+    
+
+
+
+
+
+
+
+
+
 
        
 

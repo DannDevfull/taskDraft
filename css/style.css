@@ -127,7 +127,7 @@ header{
                 }
 
                 & .rotulo{
-                  font-size: 0.9rem;
+                  font-size: 1.2rem;
                   font-weight: 100;
                    
                 }
@@ -226,6 +226,29 @@ main .hero{
                 color: var(--texto-secundario);
             }
 
+            & .titletask{
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 0.6rem;
+
+                & div{
+                    gap: 0.2rem;
+
+                    & i{
+                        font-size: 0.7rem;
+                        color: var(--high);
+                    }
+                }
+
+                & .open{
+                    font-size: 0.7rem;
+                    color: var(--texto-secundario);
+                }
+
+            }
+
             & .initTask {
                 overflow-wrap: anywhere;
                 color: var(--high);
@@ -299,6 +322,10 @@ footer{
         flex-direction: column;
         gap: 0.4rem;
    }
+
+   main .hero .tasks .linha-tarefa{
+    gap: 1.2rem;
+   }
    main .hero .tasks .linha-tarefa .descricao-tarefa{
         word-break: break-all;
         text-align: justify;
@@ -329,6 +356,14 @@ footer{
        font-size: 0.8rem;
     }
 
+    header .menu{
+        width: 94%;
+    }
+
+    header .menu .double-edge .rotulo{
+        font-size: 1.2rem;   
+    }
+
     .hero .tasks .linha-tarefa .editor-titulo:not([hidden]){
         display: flex;
         flex-direction: column;
@@ -338,6 +373,25 @@ footer{
 
 
 }
+
+
+@media(max-width: 320px){
+    header .title{
+        width: 90%;
+    }
+
+    header .menu{
+        width: 100%;
+    }
+
+     header .menu .double-edge .rotulo{
+        font-size: 1rem;   
+    }
+
+}
+
+
+
 
 /* Define uma variável para o ângulo de preenchimento */
 @property --progresso{
