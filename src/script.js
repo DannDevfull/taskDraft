@@ -22,6 +22,7 @@ const modeloTarefa = document.querySelector("#modelo-tarefa");
 
 function renderizarTarefa(tarefa) {
     const linha = modeloTarefa.content.firstElementChild.cloneNode(true);
+    const buttons = document.querySelector(".buttons");
     const titulo = linha.querySelector(".initTask");
     const editar = linha.querySelector(".editar-titulo");
     const editor = linha.querySelector(".editor-titulo");

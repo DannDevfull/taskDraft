@@ -281,7 +281,9 @@ section{
     & .headerForm{
         display: flex;
         flex-direction: row;
+        justify-content: center;
         width: 100%;
+        padding: 2rem 0 0.6rem 0;
         border-bottom: 1px solid gray;
         font-size: 1.6rem;
         font-weight: 700;
@@ -741,7 +743,7 @@ div.rascunhos{
         color: var(--texto-secundario);
         font-family:var(--font-man);
         font-weight: 600;
-        font-size: 1rem;
+        font-size: 0.8rem;
    }
 
 
@@ -802,9 +804,209 @@ footer .logo{
 }
 
 
+/* Adicionando Responsividade */
+/* Reponsividade para tablets */
+@media(max-width: 768px){
+
+    header{
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+    }
+
+    header .logo{
+       display: flex;
+       flex-direction: column;
+       justify-content: center;
+       align-items: center;
+       text-align: center;
+       gap: 1rem;
+    }
+
+    header .change-theme{
+        height: 4rem;
+    }
+
+    .hero .cards{
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        justify-items: center;
+        align-items: center;
+        column-gap: 0px;
+        width: 100%;
+
+        & .card{
+            width: 75%;
+            height: auto;
+        }
+    }
+
+
+    #formTarefa{
+        max-height: 22rem;
+        gap: 0rem;
+        padding: 1rem 4rem;
+    }
+
+    #formTarefa .headerForm{
+        font-size: 1.4rem;
+    }
+    #formTarefa label{
+        font-size: 0.8rem;
+    }
+    
+    #formTarefa input{
+        padding: 0.6rem;
+        border-radius: 0.6rem;
+    }
+
+    #formTarefa input::placeholder{
+        font-size:0.8rem;
+    }
+
+    select{
+        padding: 0.4rem;
+        font-size: 0.8rem;
+    }
+
+    #form-btn{
+        padding: 0.4rem;
+        font-size: 0.6rem;
+    }
+   
+    .createdTasks{
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      justify-self: center;
+      align-items: center;
+
+      & article{
+        width: 75%;
+      }
+    }
+
+
+    #agenda-tarefa .agendaTarefas{
+        gap: 1rem;
+    }
+}
+
+
+/* Responsividade para celulares */
+@media(max-width:425px){
+
+     header .change-theme{
+        height: 3rem;
+        width: 3rem;
+    }
+
+    .hero .cards{
+        display: grid;
+        grid-template-columns: repeat(1, 1fr);
+        justify-self: center;
+        align-self: center;
+    }
+
+    #formTarefa{
+        width: 24rem ;
+    }
+
+    .createdTasks{
+        display: grid;
+        grid-template-columns: repeat(1, 1fr);
+    }
+
+    .agendaTarefas{
+       display: grid;
+       grid-template-columns: repeat(1, 1fr);
+       justify-items: center;
+
+        & .calendar{
+            width: 32.6%;
+        }
+
+
+       & .status{
+            max-width: 100%;
+
+            & .lista-prazos{
+                display: grid;
+                grid-template-columns: repeat(1, 1fr);
+               
+                & .prazo-item{
+                    align-items: center;
+                }
+            }
+      }
+
+      
+    }
+    
+    .tasks{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+}
+
+@media(max-width:375px){
+    .notes .addTask{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 0.8rem;
+    }
+
+    .notes .addTask .btnTask{
+       padding: 0.8rem 1rem;
+    }
+
+
+    .agendaTarefas{
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    justify-items: center;
+
+        & .calendar{
+            width: 32.6%;
+        }
+
+
+        & .status{
+                max-width: 100%;
+
+                & .lista-prazos{
+                    display: grid;
+                    grid-template-columns: repeat(1, 1fr);
+                
+                    & .prazo-item{
+                        align-items: center;
+                    }
+                }
+            }
 
 
 
+        }
+
+        .tasks .heading{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .question .prompt::placeholder{
+            font-size: 0.8rem;
+            white-space: pre-line;
+            text-align: center;
+            
+        }
+
+
+}
 
 
 

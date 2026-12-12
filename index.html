@@ -55,13 +55,17 @@
         <template id="modelo-tarefa">
             <div class="linha-tarefa">
                 <p class="descricao-tarefa"></p>
-                <a class="initTask"></a>
-                <button type="button" class="editar-titulo">Editar</button>
+                <div class="titletask">
+                    <a class="initTask"></a>
+                    <button type="button" class="editar-titulo">Editar</button>
+                </div>
                 <form class="editor-titulo" hidden>
                     <input type="text" aria-label="Título da tarefa" required
                            pattern=".*\S.*" title="Digite ao menos um caractere além de espaços.">
-                    <button type="submit">Salvar</button>
-                    <button type="button" class="cancelar-edicao">Cancelar</button>
+                    <div>
+                        <button type="submit">Salvar</button>
+                        <button type="button" class="cancelar-edicao">Cancelar</button>
+                    </div>
                 </form>
                 <button type="button" class="excluir-tarefa">Excluir</button>
             </div>
