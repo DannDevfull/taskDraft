@@ -19,8 +19,8 @@ if (tarefas == null){
 
 
 // Selecionando o seletor que está em meu HTML, preparando para colocar elemento dentro dele pelo JS
-const containerLayout = document.querySelector(".tarefaName");
-// Status das tarefas
+const containerLayout = document.querySelector("#tarefaName");
+// Status das tarefas (o cartão pai que guarda o título clonado, o texto fixo e a .lista-prazos)
 const status = document.querySelector(".status");
 
 // Validando se o ID do meu Objeto é o mesmo puxado da URL
@@ -43,8 +43,8 @@ if (comparandoTarefas){
     // Títulos do Status da tarefa
     // Esse cloneNode faz com que a mesma linha opere nos dois lugares, pois a appendChild move os elemento
     // Logo, estamos criando uma cópia do texto e o original continua intacto
-    status.appendChild(titleN2.cloneNode(true));
-    status.appendChild(titleN3.cloneNode(true));
+    // Usamos prepend no .status para o título ficar no topo, sem ser apagado quando a .lista-prazos for atualizada
+    status.prepend(titleN2.cloneNode(true));
 }else{
     let paragrafo = document.createElement("p");
     paragrafo.textContent = "tarefa não encontrada!";
@@ -111,6 +111,8 @@ if(comparandoTarefas) {
                     localStorage.setItem(chave, "1");
                 }
                 mostrarMarca();
+                // Recalcula o painel de prazos na hora sempre que um dia for marcado ou desmarcado
+                atualizarAgendaStatus();
             });
 
             // recupera a aparência certa quando o mês abre
@@ -239,6 +241,7 @@ enviarForm.addEventListener("click",(evento) =>{
         RenderizarSubTarefa(subtarefas);
         formTask.reset();
         atualizarStatusCards();
+        atualizarAgendaStatus();
         salvarLista();
     }
 
@@ -252,6 +255,146 @@ overlay.addEventListener("click", (evento) =>{
         salvarLista();
     }
 })
+
+
+// Criando os prazos das tarefas e cruzando com as datas marcadas no calendário
+
+// 1. Converte uma data no formato "YYYY-MM-DD" para um objeto Date local sem erro de fuso horário
+// (Sem "T00:00:00", o JS interpreta como meia-noite UTC e, no Brasil UTC-3, volta para o dia anterior às 21h)
+function criarDataLocal(dataISO){
+    return new Date(dataISO + "T00:00:00");
+}
+
+// 2. Formata um objeto Date para o padrão brasileiro abreviado, ex.: "30 dez 2026"
+function formatarDataCurta(dataObj){
+    return dataObj.toLocaleDateString("pt-br", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+    });
+}
+
+// 3. Lê todas as datas marcadas no FullCalendar para esta tarefa específica no localStorage
+function obterDatasMarcadasCalendario(){
+    if(!comparandoTarefas){
+        return [];
+    }
+
+    const prefixo = "Taskord:dia" + comparandoTarefas.id + ":";
+
+    // Object.keys(localStorage) gera um array com os nomes de todas as chaves salvas
+    return Object.keys(localStorage)
+        // Mantém apenas as chaves desta tarefa que estejam marcadas ("1")
+        .filter((chave) => chave.startsWith(prefixo) && localStorage.getItem(chave) === "1")
+        // Remove o prefixo para sobrar só a data no formato "YYYY-MM-DD"
+        .map((chave) => chave.replace(prefixo, ""))
+        // Como o formato ISO começa pelo ano, .sort() já ordena cronologicamente da menor para a maior data
+        .sort();
+}
+
+// 4. Monta o texto amigável da contagem regressiva de dias até a data limite
+function formatarContagemDias(diasRestantes, dataFormatada){
+    if(diasRestantes > 1){
+        return `Faltam ${diasRestantes} dias (${dataFormatada})`;
+    }
+    if(diasRestantes === 1){
+        return `Falta 1 dia — vence amanhã (${dataFormatada})`;
+    }
+    if(diasRestantes === 0){
+        return `Vence hoje (${dataFormatada})!`;
+    }
+    if(diasRestantes === -1){
+        return `Atrasada há 1 dia (${dataFormatada})`;
+    }
+    // Math.abs transforma o número negativo em positivo para exibir na frase
+    return `Atrasada há ${Math.abs(diasRestantes)} dias (${dataFormatada})`;
+}
+
+// 5. Calcula dias restantes e cruza cada subtarefa com o calendário, desenhando dentro de .lista-prazos
+function atualizarAgendaStatus(){
+    const prazoLista = document.querySelector(".lista-prazos");
+
+    // Proteção caso o container não exista no HTML
+    if(!prazoLista){
+        return;
+    }
+
+    // Limpa o container antes de redesenhar para não duplicar avisos antigos
+    prazoLista.innerHTML = "";
+
+    // Se o ID da URL não corresponder a nenhuma tarefa, exibe aviso e interrompe a função (early return)
+    if(!comparandoTarefas){
+        const error = document.createElement("p");
+        error.textContent = "Não foi possível encontrar a tarefa";
+        prazoLista.appendChild(error);
+        return;
+    }
+
+    // Busca as datas marcadas no calendário e identifica a última data estabelecida pelo usuário
+    const datasMarcadas = obterDatasMarcadasCalendario();
+    const ultimaDataMarcada = datasMarcadas.length > 0
+        ? datasMarcadas[datasMarcadas.length - 1]
+        : null;
+
+    // Filtra apenas subtarefas que possuem data definida e que ainda não foram concluídas
+    // Ordena da data mais próxima para a mais distante usando localeCompare
+    const subtarefas = comparandoTarefas.subtarefas || [];
+    const tarefasComPrazo = subtarefas
+        .filter((subtarefa) => subtarefa.data && subtarefa.status !== "Concluídas")
+        .sort((a, b) => a.data.localeCompare(b.data));
+
+
+    // Cria a data de hoje e zera horas/minutos/segundos/ms para comparar dias inteiros com exatidão
+    const hoje = new Date();
+    hoje.setHours(0, 0, 0, 0);
+
+    // Quantidade de milissegundos em 1 dia inteiro (1000ms * 60s * 60min * 24h)
+    const MS_POR_DIA = 1000 * 60 * 60 * 24;
+
+    tarefasComPrazo.forEach((subtarefa) => {
+        const itemPrazo = document.createElement("article");
+        itemPrazo.classList.add("prazo-item");
+
+        const heading4 = document.createElement("h4");
+        const contagemText = document.createElement("p");
+        const alertText = document.createElement("p");
+
+        heading4.textContent = subtarefa.texto;
+
+        // Converte a data da subtarefa e calcula a diferença em dias até hoje
+        const dataPrazo = criarDataLocal(subtarefa.data);
+        const dataFormatada = formatarDataCurta(dataPrazo);
+        const diasRestantes = Math.round((dataPrazo - hoje) / MS_POR_DIA);
+
+        contagemText.textContent = formatarContagemDias(diasRestantes, dataFormatada);
+
+        // Cruza o prazo da subtarefa com as datas marcadas no calendário pelo usuário
+        if(ultimaDataMarcada && subtarefa.data === ultimaDataMarcada){
+            alertText.classList.add("prazo-calendario");
+            alertText.textContent = `Finaliza a última data marcada no calendário: ${dataFormatada}`;
+        }else if(datasMarcadas.includes(subtarefa.data)){
+            alertText.classList.add("prazo-calendario");
+            alertText.textContent = `Finaliza em data marcada no calendário: ${dataFormatada}`;
+        }else if(ultimaDataMarcada && subtarefa.data > ultimaDataMarcada){
+            const dataLimiteFormatada = formatarDataCurta(criarDataLocal(ultimaDataMarcada));
+            alertText.classList.add("prazo-alerta");
+            alertText.textContent = `Ultrapassa a data marcada em: ${dataLimiteFormatada} (prazo: ${dataFormatada})`;
+        }
+
+        itemPrazo.appendChild(heading4);
+        itemPrazo.appendChild(contagemText);
+
+        // Só anexa o parágrafo de alerta se alguma das condições do calendário tiver sido ativada
+        if(alertText.textContent !== ""){
+            itemPrazo.appendChild(alertText);
+        }
+
+        prazoLista.appendChild(itemPrazo);
+    });
+}
+
+
+
 
 
 // Criando as áreas de textos
@@ -307,6 +450,7 @@ function RenderizarSubTarefa(subtarefa){
     status.addEventListener("change", () =>{
         subtarefa.status = status.value;
         atualizarStatusCards();
+        atualizarAgendaStatus();
         salvarLista();
     })
 
@@ -324,6 +468,7 @@ function RenderizarSubTarefa(subtarefa){
             console.log("Indíce -1 encontrado");
         }
         atualizarStatusCards();
+        atualizarAgendaStatus();
         salvarLista();
     })
 
@@ -395,6 +540,7 @@ if(comparandoTarefas){
         RenderizarSubTarefa(tarefa);
     });
     atualizarStatusCards();
+    atualizarAgendaStatus();
 }
 
 

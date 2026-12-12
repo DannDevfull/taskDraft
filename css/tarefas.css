@@ -1,48 +1,31 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Manrope:wght@200..800&display=swap');
 
-:root{
+@import url("./tema.css");
 
-    --Plano-fundo-light:  #f2e8da;
-    --plano-fundo-dark:   #1B2433;
-    --texto-dark: #fff;
-    --texto-light: #111111;
-    --Ouro-destaque-dark: #a88440;
-    --destaque-light: #D9541E;
-    --destaque-light-gradiente:#5a2612;
-    --destaque-ouro-dark-gradiente:#4b3a1b;
-    --superficie-cartao: #fff;
-    --color-place-light-theme: #ffffff81; 
-    --color-place-dark-theme: #00000081; 
-    --color-card-IA-light: #bbb5b5;
-    --color-card-IA-dark: #324766fd;
+:root{
     --font-corm: "Cormorant Garamond", serif;
     --font-man:  "Manrope", sans-serif;
-
 }
 
-.dark-theme{
-    --Bg-color:var(--plano-fundo-dark);
-    --text-color:var(--texto-dark);
-    --high: var(--Ouro-destaque-dark);
-    --high-gradiente:var(--destaque-ouro-dark-gradiente);
-    --cards:var(--superficie-cartao);
-    --text-color-dark:var(--texto-light);
-    --color-placeHolder:var(--color-place-dark-theme);
-    --color-chat-Ia:var(--color-card-IA-dark);
-    
-
+/* O formulário sobreposto tem sua própria paleta nos dois temas. */
+.dark-theme #overlay {
+    --Bg-color: #1B2433;
+    --text-color: #fff;
+    --high: #a88440;
+    --high-gradiente: #4b3a1b;
+    --color-placeHolder: #00000081;
+    --color-chat-Ia: #324766fd;
+    color: var(--text-color);
 }
 
-.light-theme{
-    --Bg-color: var(--Plano-fundo-light);
-    --text-color: var(--texto-light);
-    --text-color-dark:var(--superficie-cartao);
-    --high: var(--destaque-light);
-    --high-gradiente:var(--destaque-light-gradiente);
-    --cards: var(--texto-light);
-    --color-placeHolder:var(--color-place-light-theme);
-    --color-chat-Ia:var(--color-card-IA-light);
-   
+.light-theme #overlay {
+    --Bg-color: #f2e8da;
+    --text-color: #111111;
+    --high: #D9541E;
+    --high-gradiente: #5a2612;
+    --color-placeHolder: #ffffff81;
+    --color-chat-Ia: #bbb5b5;
+    color: var(--text-color);
 }
 
 *{
@@ -70,7 +53,7 @@ header{
     max-width: 1920px;
     margin: auto;
     padding: 3rem 0 2rem;
-    border-bottom: 1px solid var(--text-color);
+    border-bottom: 1px solid var(--borda);
 }
 
 .homePage{
@@ -100,22 +83,27 @@ header{
 .logo{
     display: flex;
     flex-direction: row;
+    justify-content: center;
+    width: 75%;
+    margin: auto;
     gap: 3rem;
 }
 
-h1{
+#h1-header{
+    height: auto;
     font-family: var(--font-corm);
-    font-size: 4rem;
+    font-size: 3rem;
     font-weight: 600;
 }
 
-.tarefaName h2{
+#tarefaName h2{
     font-family: var(--font-corm);
-    font-size: 1.6rem;
+    font-size: 1.8rem;
     font-weight: 500;
 }
 
-.tarefaName h3{
+#tarefaName h3{
+    color: var(--texto-secundario);
     font-family: var(--font-corm);
     font-size: 1rem;
     font-weight: 300;
@@ -131,13 +119,14 @@ h1{
     width: 10%;
     padding: 1rem;
     border-radius:0.6rem;
-    background-color: var(--cards);
-    color: var(--text-color-dark);
+    background-color: var(--superficie);
+    color: var(--text-color);
     transition: 0.5s ease;
     cursor: pointer;
 }
 
 .change-theme:hover{
+    color: var(--texto-sobre-destaque);
     transform: translateY(-4px);
     border: 0.1rem solid var(--text-color);
     background-color: var(--high);
@@ -188,20 +177,17 @@ section{
         flex-direction: column;
         justify-content: center;
         align-items: start;
-        border: 1px solid transparent;
-        background: 
-            linear-gradient(var(--Bg-color),var(--Bg-color)) padding-box,
-            linear-gradient(to right, var(--high), var(--high-gradiente)), border-box;
-        ;
+        border: 1px solid var(--borda);
+        background: var(--superficie);
         width: 50%;
         max-width: 300px;
         height: auto;
         border-radius: 1rem;
         padding: 2rem 2rem;
         text-align: center;
-        background-color: var(--Bg-color);
 
         & .iconStatus{
+            color: var(--texto-secundario);
             display: flex;
             flex-direction: row;
             justify-content: center;
@@ -241,10 +227,11 @@ section{
     & .btnTask{
         display: flex;
         justify-content: center;
-        align-items: end;
-        border-bottom: 1px solid var(--text-color);
-        background-color: transparent;
-        color: var(--text-color);
+        align-items: center;
+        border: 1px solid var(--high);
+        border-radius: 0.6rem;
+        background-color: var(--high);
+        color: var(--texto-sobre-destaque);
         font-family: var(--font-man);
         font-weight: 500;
         cursor: pointer;
@@ -252,9 +239,8 @@ section{
     }
 
     & .btnTask:hover{
-        color: var(--high);
+        border-color: var(--text-color);
         font-weight: 700;
-        border-bottom: 1px solid var(--high);
     }
 
 
@@ -412,11 +398,8 @@ section{
         margin: auto;
         padding: 2rem;
         border-radius: 1rem;
-        border: 1px solid transparent;
-        background: 
-            linear-gradient(var(--Bg-color),var(--Bg-color)) padding-box,
-            linear-gradient(to right, var(--high), var(--high-gradiente)), border-box;
-        ;
+        border: 1px solid var(--borda);
+        background: var(--superficie);
         text-align: center;
         gap: 1.8rem;
         
@@ -438,13 +421,14 @@ section{
                 height: auto;
                 padding: 0.8rem;
                 border-radius: 0.8rem;
-                background-color: var(--color-chat-Ia);
+                background-color: var(--superficie);
                 color: var(--text-color);
+                box-shadow: inset 0 0 0 1px var(--texto-secundario);
                 cursor: pointer;
             
             }
             & ::picker(select){
-                background-color: var(--color-chat-Ia);
+                background-color: var(--superficie);
                 color: var(--text-color);
                 border: none;
                 margin-top: 6px;
@@ -458,8 +442,8 @@ section{
             }
 
             & select option:hover{
-                background-color: var(--color-placeHolder);
-                color: var(--text-color);
+                background-color: var(--high);
+                color: var(--texto-sobre-destaque);
                 border-radius: 1rem;
                 padding: 0.6rem;
             }
@@ -479,12 +463,8 @@ section{
                 font-size:0.8rem;
                 font-weight: 500;
                 font-family:var(--font-man);
-                background-color: transparent;
-                border: 1px solid transparent;
-                background: 
-                    linear-gradient(var(--Bg-color),var(--Bg-color)) padding-box,
-                    linear-gradient(to right, #868686, #585858), border-box;
-                ;
+                background-color: var(--superficie);
+                border: 1px solid var(--texto-secundario);
                 border-radius: 8px;
                 color: var(--text-color);
                 transition: 0.3s ease;
@@ -501,8 +481,7 @@ section{
 
 
 #agenda-tarefa {
-    width: 80%;
-    margin: auto;
+    width: 100%;
 
     & h2{
        font-family:var(--font-corm);
@@ -555,12 +534,14 @@ section{
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
+    margin: auto;
+    gap: 2rem;
     margin-top: 1.6rem;
     
     & .calendar{
         display: flex;
         text-align: center;
-        width: 37.6%;
+        width: 31.6%;
     }
 
 
@@ -570,11 +551,38 @@ section{
         justify-content: center;
         align-items: center;
         height: auto;
-        max-width:50%;
+        max-width:60%;
         text-align: center;
-        border: 1px solid var(--cards);
+        border: 1px solid var(--borda);
+        background-color: var(--superficie);
         border-radius: 8px;
-        padding: 2rem 4rem;
+        padding: 2rem 1rem;
+
+        & .statusDescription{
+            font-size: 0.8rem;
+            font-weight: 300;
+            color: var(--texto-secundario);
+        }
+
+        & .lista-prazos{
+            display: grid;
+            grid-template-columns:repeat(2, 1fr);
+            column-gap: 2rem;
+            row-gap: 2rem;
+            margin-top: 1.4rem;
+            
+            & .prazo-item {
+                display: flex;
+                flex-direction: column;
+                align-items: start;
+                border: 1px solid var(--borda);
+                border-radius: 0.8rem;
+                padding: 1rem 0.8rem;
+            }
+            & .prazo-item:hover{
+                background-color: var(--borda);
+            }
+        }
     }
 }
 
@@ -645,7 +653,7 @@ section{
                 padding: 0.4rem;
                 margin-bottom: 0.2rem;
                 border-radius: 0.4rem;
-                background-color: var(--color-chat-Ia);
+                background-color: var(--superficie);
                 color: var(--text-color);
                 font-size: 1rem;
             }
@@ -658,11 +666,8 @@ section{
                 padding: 0.4rem;
                 border-radius: 0.8rem;
                 color: var(--text-color);
-                border: 1px solid transparent;
-                background: 
-                    linear-gradient(var(--Bg-color),var(--Bg-color)) padding-box,
-                    linear-gradient(to right, var(--high), var(--high-gradiente)), border-box;
-                ;
+                border: 1px solid var(--borda);
+                background: var(--superficie);
                 font-size: 0.8rem;
                 font-weight: 300;
                 font-family: var(--font-man);
@@ -726,14 +731,14 @@ div.rascunhos{
         width: 100%;
         height: auto;
         margin-top: 1rem;
-        background-color: var(--color-chat-Ia);
+        background-color: var(--superficie);
         color: var(--text-color);
         border-radius: 0.8rem;
         padding: 3rem;
    }
 
    & .prompt::placeholder{
-        color: var(--color-placeHolder);
+        color: var(--texto-secundario);
         font-family:var(--font-man);
         font-weight: 600;
         font-size: 1rem;
@@ -787,7 +792,7 @@ footer .logo{
     margin: auto;
     padding: 1rem;
     gap: 1rem;
-    border-top: 1px solid var(--text-color);
+    border-top: 1px solid var(--borda);
 
     & p{
         font-family: var(--font-man);
@@ -871,5 +876,44 @@ footer .logo{
 
     to{
         --progresso: 360deg;
+    }
+}
+
+@media (min-width: 693px) {
+    body > header .logo h1 {
+        font-size: 1.75rem;
+    }
+
+    .tarefaName h2 {
+        font-size: 2.25rem;
+    }
+
+    main > section {
+        margin-bottom: 3rem;
+    }
+
+    .cards {
+        margin: 1.25rem 0 0;
+    }
+
+    .notes .addTask {
+        margin-bottom: 1.25rem;
+    }
+
+    .notes .btnTask {
+        padding: 0.5rem 1rem;
+    }
+
+    .createdTasks {
+        gap: 1.5rem;
+        margin-bottom: 3rem;
+    }
+
+    .createdTasks:not(:has(> article)) {
+        margin-bottom: 0;
+    }
+
+    .agendaTarefas, .tasks .rascunhos, .inteligenciaArtificial {
+        margin-top: 1.25rem;
     }
 }

@@ -1,0 +1,21 @@
+.dark-theme {
+    --Bg-color: #1B2433;
+    --superficie: #263449;
+    --text-color: #F4F1EB;
+    --texto-secundario: #B9C4D2;
+    --high: #fdab1d;
+    --texto-sobre-destaque: #211A0F;
+}
+
+.light-theme {
+    --Bg-color: #FAF7F2;
+    --superficie: #FFFFFF;
+    --text-color: #25211D;
+    --texto-secundario: #59616A;
+    --high: #e04f16;
+    --texto-sobre-destaque: #FFFFFF;
+}
+
+.dark-theme, .light-theme {
+    --borda: color-mix(in srgb, var(--texto-secundario) 45%, var(--superficie));
+}

@@ -1,44 +1,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Manrope:wght@200..800&display=swap');
-
+@import url("./tema.css");
 
 :root{
-
-    --Plano-fundo-light:  #f2e8da;
-    --plano-fundo-dark:   #1B2433;
-    --texto-dark: #fff;
-    --texto-light: #111111;
-    --Ouro-destaque-dark: #a88440;
-    --destaque-light: #D9541E;
-    --superficie-cartao: #fff;
-    --color-place-light-theme: #ffffff69; 
-    --color-place-dark-theme: #00000081; 
-    --color-subinfo-light: #18171769;
-    --color-subinfo-dark: #ffffff69;
     --font-corm: font-family: "Cormorant Garamond", serif;
     --font-man: font-family: "Manrope", sans-serif;
 
-}
-
-.dark-theme{
-    --Bg-color:var(--plano-fundo-dark);
-    --text-color:var(--texto-dark);
-    --high: var(--Ouro-destaque-dark);
-    --cards:var(--superficie-cartao);
-    --text-color-dark:var(--texto-light);
-    --color-placeHolder:var(--color-place-dark-theme);
-    --color-paragrafo-info: var(--color-subinfo-dark);
-   
-}
-
-.light-theme{
-    --Bg-color: var(--Plano-fundo-light);
-    --text-color: var(--texto-light);
-    --text-color-dark:var(--superficie-cartao);
-    --high: var(--destaque-light);
-    --cards: var(--texto-light);
-    --color-placeHolder:var(--color-place-light-theme);
-    --color-paragrafo-info: var(--color-subinfo-light);
-    
 }
 
 *{
@@ -84,8 +50,8 @@ header{
            
            & h1:hover{
             box-shadow: 0 0 30px var(--high);
-            background-color: var(--cards);
-            color:var(--text-color-dark);
+            background-color: var(--superficie);
+            color:var(--text-color);
             transform: translateY(-2px);
            }
 
@@ -96,8 +62,8 @@ header{
                 justify-content: center;
                 align-items: center;
                 max-width: 4rem;
-                background-color: var(--cards);
-                color: var(--text-color-dark);
+                background-color: var(--superficie);
+                color: var(--text-color);
                 width: 12%;
                 border-radius: 0.6rem;
                 transition: 0.5s ease;
@@ -106,6 +72,7 @@ header{
 
            & .change-theme:hover{
             background-color: var(--high);
+            color: var(--texto-sobre-destaque);
             box-shadow: 0 0 20px var(--high);
             border: 0.1rem solid var(--text-color);
             transform: translateY(-4px);
@@ -134,12 +101,13 @@ header{
                 }
 
                 & input{
-                    background-color: var(--text-color);
+                    background-color: var(--superficie);
+                    box-shadow: inset 0 0 0 1px var(--texto-secundario);
                     padding: 0.2rem;
                     border-radius: 0.4rem;
                     width: 100%;
                     height: fit-content;
-                    color: var(--text-color-dark);
+                    color: var(--text-color);
                     padding: 0.4rem;
                     transition: 0.4s ease;
                     cursor: pointer;
@@ -155,7 +123,7 @@ header{
 
                 & input::placeholder{
                     font-size: 0.8rem;
-                    color: var(--color-placeHolder);
+                    color: var(--texto-secundario);
                 }
 
                 & .rotulo{
@@ -167,8 +135,7 @@ header{
 
                 & button{
                     background-color: var(--high);
-                    /* color: var(--text-color-dark); */
-                    color: #fff;
+                    color: var(--texto-sobre-destaque);
                     font-size: 1rem;
                     font-weight: 400;
                     border-radius: 0.6rem;
@@ -180,7 +147,6 @@ header{
                 & button:hover{
                     background-color: var(--high);
                     box-shadow: 0 0 16px var(--high);
-                    /* color: var(--text-color-dark); */
                     font-weight: 600;
                     transform: translateY(-2px);
                 }
@@ -195,12 +161,10 @@ header{
             margin: auto;
             transition: 0.4s ease;
 
-            & p{
-            
-                background-color: var(--high);
-                padding: 0.8rem;
-                border-radius: 2rem;
-                margin: 1.8rem;
+            & h2{
+                color: var(--text-color);
+                font-size: 1.5rem;
+                margin-block: 1rem;
             }
 
         }
@@ -231,13 +195,13 @@ main .hero{
             width: 100%;
             padding: 1rem;
             margin-bottom: 0.75rem;
-            border-bottom: 0.1rem solid var(--cards);
+            border-bottom: 0.1rem solid var(--borda);
             
 
             & button{
                 background-color: transparent;
-                color: var(--cards);
-                border: 0.1rem solid var(--cards);
+                color: var(--text-color);
+                border: 0.1rem solid var(--borda);
                 border-radius: 0.6rem;
                 padding: 0.6rem;
                 cursor: pointer;
@@ -246,6 +210,7 @@ main .hero{
 
             & button:hover{
                 transform: translateY(-4px);
+                color: var(--texto-sobre-destaque);
                 background-color: var(--high);
                 box-shadow: 0 0 16px var(--high);
               
@@ -254,30 +219,48 @@ main .hero{
 
 
 
-            & .initTask{
-                display: flex;
-                flex-direction: column;
-                text-align: center;
-                border: 0.1rem solid var(--cards);
-                border-radius: 1.4rem;
-                padding: 1.2rem;
-                width: 33%;
-                max-width: 850px;
-                overflow-wrap:break-word;
-                color: var(--cards);
-                user-select: none;
-                transition: 0.4s ease-in;
-                cursor: pointer;
-
-                & .p-info{
-                    color: var(--color-paragrafo-info);
-                    font-size: 12px;
-                }
+            & .descricao-tarefa {
+                color: var(--texto-secundario);
             }
 
-            & .initTask:hover{
-                transform: translateY(-4px);
-                font-weight: 900;
+            & .initTask {
+                overflow-wrap: anywhere;
+                color: var(--high);
+                text-decoration: underline;
+                text-underline-offset: 0.2em;
+            }
+
+            & .editor-titulo:not([hidden]) {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            }
+
+            & .editor-titulo input {
+                padding: 0.5rem;
+                border: 1px solid var(--texto-secundario);
+                border-radius: 0.4rem;
+                background: var(--superficie);
+                color: var(--text-color);
+                font: inherit;
+            }
+
+            & .editar-titulo, & .cancelar-edicao {
+                border-color: transparent;
+                color: var(--texto-secundario);
+            }
+
+            & :is(.editar-titulo, .cancelar-edicao):hover {
+                color: var(--high);
+                background: transparent;
+                box-shadow: none;
+                transform: none;
+                text-decoration: underline;
+            }
+
+            & :is(a, input, button):focus-visible {
+                outline: 2px solid var(--high);
+                outline-offset: 2px;
             }
 
         }
@@ -302,6 +285,12 @@ footer{
     }
 }
 
+
+@media (min-width: 693px) {
+    main .hero {
+        margin-bottom: 3rem;
+    }
+}
 
 @media (max-width: 692px){
 

@@ -36,12 +36,12 @@
                 </div>
                  <button class="btn">
                     <i class="fa-solid fa-plus"></i>
-                    Tarefas
+                    Adicionar tarefa
                  </button>
             </fieldset>
 
             <div class="taskPlus">
-                <p>Tarefas Adicionadas</p>
+                <h2>Tarefas adicionadas</h2>
             </div>
         </header>
         
@@ -51,6 +51,21 @@
                </article>
             </section>
         </main>
+
+        <template id="modelo-tarefa">
+            <div class="linha-tarefa">
+                <p class="descricao-tarefa"></p>
+                <a class="initTask"></a>
+                <button type="button" class="editar-titulo">Editar</button>
+                <form class="editor-titulo" hidden>
+                    <input type="text" aria-label="Título da tarefa" required
+                           pattern=".*\S.*" title="Digite ao menos um caractere além de espaços.">
+                    <button type="submit">Salvar</button>
+                    <button type="button" class="cancelar-edicao">Cancelar</button>
+                </form>
+                <button type="button" class="excluir-tarefa">Excluir</button>
+            </div>
+        </template>
 
         <footer>
             <h1>Task<span class="letraAnimada"></span>rd</h1>

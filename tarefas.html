@@ -17,8 +17,8 @@
                 <i class="fa-solid fa-arrow-left"></i>
             </a>
             <div class="logo">
-                <h1>Task<span class="letraAnimada"></span>rd</h1>
-                <div class="tarefaName"></div>
+                <h1 id="h1-header">Task<span class="letraAnimada"></span>rd</h1>
+                <div id="tarefaName"></div>
             </div>
 
             <button class="change-theme">
@@ -104,20 +104,18 @@
                     <h2>Agenda</h2>
                     <div class="agendaTarefas">
                         <div class="calendar"></div>
-
+                    
                         <div class="status">
-                            <!--
-                                 Aqui deve ter a quantidades de dias que faltam para vencer o dia determinado de cada tarefa criada. Criado dinamicamente pelo JS.
-                            -->
-                             <p>Dias restantes</p>
-
-
-                            <!-- 
-                                Aqui deve haver um aviso do tipo:
-                                "Ultrapassa a data marcada em:
-                                    30 dez 2026"
-                                Criado pelo JS
-                            -->
+                            <p class="statusDescription">Veja os prazos das tarefas definidos neste campo</p>
+                            <div class="lista-prazos">
+                                <!--
+                                     Aqui deve ter a quantidades de dias que faltam para vencer o dia determinado de cada tarefa criada. Criado dinamicamente pelo JS.
+                                     Deve também haver um aviso do tipo:
+                                     "Ultrapassa a data marcada em:
+                                         30 dez 2026"
+                                     Criado pelo JS
+                                -->
+                            </div>
                         </div>
                     </div>
                 </article>
@@ -163,7 +161,7 @@
 
         <footer>
             <div class="logo">
-                <h1>Task<span class="letraAnimada"></span>rd</h1>
+                <h1 class="h1-footer">Task<span class="letraAnimada"></span>rd</h1>
                 <p>&copy;2026. Todos os direitos reservados.</p>
             </div>
         </footer>

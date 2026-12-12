@@ -18,97 +18,73 @@ if(dadosSalvos == null){
 
 
 
-function renderizarTarefa(tarefa){
-            
-            const tagDiv = document.createElement('div');
-            const subDiv = document.createElement("div");
-            const tagAncora = document.createElement('span');
-            const information = document.createElement("p");
-            const buttonDelete = document.createElement('button');
-            const text = tarefa.descricao;
+const modeloTarefa = document.querySelector("#modelo-tarefa");
 
+function renderizarTarefa(tarefa) {
+    const linha = modeloTarefa.content.firstElementChild.cloneNode(true);
+    const titulo = linha.querySelector(".initTask");
+    const editar = linha.querySelector(".editar-titulo");
+    const editor = linha.querySelector(".editor-titulo");
+    const campo = editor.querySelector("input");
+    const cancelar = editor.querySelector(".cancelar-edicao");
+    const excluir = linha.querySelector(".excluir-tarefa");
 
-            subDiv.classList.add("initTask")
-            information.classList.add("p-info");
+    linha.querySelector(".descricao-tarefa").textContent = tarefa.descricao;
+    titulo.textContent = tarefa.titulo || "Sem título";
+    titulo.href = "tarefas.html?id=" + encodeURIComponent(tarefa.id);
 
-            if(tarefa.titulo == "Sem título"){
-                 subDiv.textContent = "Clique aqui para editar esse campo";
-            }else{
-                subDiv.textContent = tarefa.titulo;
-            }
+    function fecharEditor() {
+        editor.hidden = true;
+        titulo.hidden = false;
+        editar.hidden = false;
+        editar.focus();
+    }
 
+    editar.addEventListener("click", () => {
+        campo.value = titulo.textContent;
+        titulo.hidden = true;
+        editar.hidden = true;
+        editor.hidden = false;
+        campo.focus();
+        campo.select();
+    });
 
+    editor.addEventListener("submit", (evento) => {
+        evento.preventDefault();
+        const novoTitulo = campo.value.trim();
 
-            // O que vou carregar é a minha página com o id único da tarefa
-            subDiv.setAttribute('data-url','tarefas.html?id='+ tarefa.id);
-        
+        // A página da tarefa pode ter salvo subtarefas em outra aba.
+        listaObjetos = JSON.parse(localStorage.getItem("ListaTarefas") || "[]");
+        const tarefaSalva = listaObjetos.find(item => item.id === tarefa.id);
+        if (!tarefaSalva) {
+            linha.remove();
+            return;
+        }
 
-        
+        tarefaSalva.titulo = novoTitulo;
+        salvarTarefas();
+        titulo.textContent = novoTitulo;
+        fecharEditor();
+    });
 
-        
-            subDiv.addEventListener('click', function(){
-                subDiv.contentEditable = 'true';
-                subDiv.focus();
-                // focus coloca o curso piscando dentro dele
+    cancelar.addEventListener("click", fecharEditor);
+    editor.addEventListener("keydown", (evento) => {
+        if (evento.key === "Escape") {
+            evento.preventDefault();
+            fecharEditor();
+        }
+    });
 
-            });
-
-            subDiv.addEventListener('dblclick', function() {
-                
-                if(subDiv.textContent == ""){
-                    alert("Você ainda não digitou o nome de sua tarefa")
-                    subDiv.contentEditable = "false"
-                }else{
-                    const url = this.getAttribute('data-url');
-                    window.location.href = url;
-                };
-                
-            });
-
-                // click fora para sair do modo de edição
-                subDiv.addEventListener('blur', function(){
-                if(subDiv.textContent == ''){
-                    alert('Por favor, dê um nome a sua tarefa!');
-                    subDiv.contentEditable = 'true'
-                }else{
-                    subDiv.contentEditable = 'false';
-                    tarefa.titulo = subDiv.textContent;
-                    information.textContent += "Clique duas vezes para entrar na tarefa";
-                    salvarTarefas();
-
-                    console.log('Conteúdo pronto para navegação');
-
-            }
-        });
-
-         
-         // Deixando possivel deletar as tarefas
-        
-        buttonDelete.addEventListener('click', function(){
-            tagDiv.remove();
-            const indice = listaObjetos.findIndex((tarefaAtual) => {
-                 return tarefaAtual.id === tarefa.id;
-            });
-
-            if( indice != -1){
-                listaObjetos.splice(indice, 1);
-            }else{
-                console.log("Índice -1 encontrado!");
-            }
-
+    excluir.addEventListener("click", () => {
+        const indice = listaObjetos.findIndex(item => item.id === tarefa.id);
+        if (indice !== -1) {
+            listaObjetos.splice(indice, 1);
             salvarTarefas();
+        }
+        linha.remove();
+    });
 
-        });
-
-
-        buttonDelete.textContent = "Excluir";
-        tagDiv.textContent += text;
-        tagDiv.appendChild(subDiv);
-        tagDiv.appendChild(buttonDelete);
-        subDiv.appendChild(tagAncora);
-        subDiv.appendChild(information);
-        
-        tasksArticle.appendChild(tagDiv);
+    tasksArticle.appendChild(linha);
 }
 
 // Estou chamando o "renderizarTarefa(tarefa)" para cada item do meu Array
