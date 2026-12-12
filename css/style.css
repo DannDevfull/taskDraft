@@ -332,7 +332,9 @@ footer{
    }
 }
 
-@media (max-width: 425px){
+
+
+@media (max-width: 480px){
 
     header  .change-theme{
         padding: 0.6rem 2rem;
