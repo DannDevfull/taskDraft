@@ -922,11 +922,12 @@ footer .logo{
        justify-items: center;
 
         & .calendar{
-            width: 32.6%;
+            display: block;
+            width: 100%;
+            min-width: 0;
         }
 
-
-       & .status{
+        & .status{
             max-width: 100%;
 
             & .lista-prazos{
@@ -938,14 +939,37 @@ footer .logo{
                 }
             }
       }
+    }
 
-      
+    #agenda-tarefa .fc-toolbar-title{
+        font-size: 1.15rem;
+    }
+
+    #agenda-tarefa .fc-button{
+        padding: 0.3rem 0.55rem;
+        font-size: 0.85rem;
     }
     
-    .tasks{
+    .tasks .heading{
         display: flex;
         flex-direction: column;
         align-items: center;
+        gap: 1rem;
+    }
+
+    .question .inteligenciaArtificial{
+        width: 100%;
+    }
+
+    .question .prompt{
+        padding: 1.5rem 1rem;
+        text-align: center;
+    }
+
+    .question .prompt::placeholder{
+        font-size: 0.78rem;
+        white-space: nowrap;
+        text-align: center;
     }
 
 }
@@ -965,12 +989,14 @@ footer .logo{
 
 
     .agendaTarefas{
-    display: grid;
-    grid-template-columns: repeat(1, 1fr);
-    justify-items: center;
+        display: grid;
+        grid-template-columns: repeat(1, 1fr);
+        justify-items: center;
 
         & .calendar{
-            width: 32.6%;
+            display: block;
+            width: 100%;
+            min-width: 0;
         }
 
 
@@ -986,24 +1012,37 @@ footer .logo{
                     }
                 }
             }
+    }
 
+    #agenda-tarefa .fc-toolbar-title{
+        font-size: 1rem;
+    }
 
+    #agenda-tarefa .fc-daygrid-day-frame{
+        min-height: 2.5rem;
+    }
 
-        }
+    #agenda-tarefa .fc-col-header-cell-cushion,
+    #agenda-tarefa .fc-daygrid-day-number{
+        font-size: 0.8rem;
+    }
 
-        .tasks .heading{
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 1rem;
-        }
+    .tasks .heading{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+    }
 
-        .question .prompt::placeholder{
-            font-size: 0.8rem;
-            white-space: pre-line;
-            text-align: center;
-            
-        }
+    .question .prompt{
+        padding: 1.4rem 0.75rem;
+    }
+
+    .question .prompt::placeholder{
+        font-size: 0.7rem;
+        white-space: nowrap;
+        text-align: center;
+    }
 
 
 }
