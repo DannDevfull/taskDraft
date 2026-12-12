@@ -4,7 +4,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-        
+        <link rel="shortcut icon" href="/img/favicon.svg" type="image/x-icon">
         <link rel="stylesheet" href="css/style.css">
         <title>Taskord</title>
     </head>
@@ -74,6 +74,15 @@
                         <button type="button" class="cancelar-edicao">Cancelar</button>
                     </div>
                 </form>
+
+                <form class="editor-delete" hidden>
+                    <p>Deseja realmente excluir essa tarefa?</p>
+                    <div>
+                        <button type="button" class="aceitar-delete">Sim</button>
+                        <button type="button" class="cancelar-delete">Não</button>
+                    </div>
+                </form>
+
                 <div>
                     <button type="button" class="editar-titulo">Editar</button>
                     <button type="button" class="excluir-tarefa">Excluir</button>

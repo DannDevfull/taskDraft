@@ -289,6 +289,14 @@ main .hero{
                 outline-offset: 2px;
             }
 
+            & .editor-delete{
+               display: flex;
+               flex-direction: column;
+               justify-content: center;
+               align-items: center;
+               gap: 0.6rem;
+            }
+
         }
     }
 }
@@ -379,6 +387,10 @@ footer{
 @media(max-width: 380px) {
      header .menu .double-edge .rotulo{
         font-size: 1rem;   
+    }
+
+    .linha-tarefa .editor-delete p{
+       font-size: 0.8rem;
     }
 }
 

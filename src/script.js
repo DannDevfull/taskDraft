@@ -30,6 +30,9 @@ function renderizarTarefa(tarefa) {
     const campo = editor.querySelector("input");
     const cancelar = editor.querySelector(".cancelar-edicao");
     const excluir = linha.querySelector(".excluir-tarefa");
+    const editorDelete = linha.querySelector(".editor-delete");
+    const aceitarDelete = editorDelete.querySelector(".aceitar-delete");
+    const cancelarDelete = editorDelete.querySelector(".cancelar-delete");
 
     linha.querySelector(".descricao-tarefa").textContent = tarefa.descricao;
     titulo.textContent = tarefa.titulo || "Sem título";
@@ -77,13 +80,27 @@ function renderizarTarefa(tarefa) {
         }
     });
 
+    
+    // Oferecendo mais segunrança aoo excluir uma tarefa
     excluir.addEventListener("click", () => {
-        const indice = listaObjetos.findIndex(item => item.id === tarefa.id);
-        if (indice !== -1) {
-            listaObjetos.splice(indice, 1);
-            salvarTarefas();
+        if(editorDelete.hidden == true){
+            editorDelete.hidden = false;
+            excluir.hidden = true;
+
+            aceitarDelete.addEventListener("click", () =>{
+                const indice = listaObjetos.findIndex(item => item.id === tarefa.id);
+                if (indice !== -1) {
+                    listaObjetos.splice(indice, 1);
+                    salvarTarefas();
+                }
+                linha.remove();
+            })
+
+            cancelarDelete.addEventListener("click", ()=>{
+                editorDelete.hidden = true;
+                excluir.hidden = false;
+            })
         }
-        linha.remove();
     });
 
     tasksArticle.appendChild(linha);
