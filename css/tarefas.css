@@ -1057,6 +1057,10 @@ footer .logo{
         text-align: center;
     }
 
+    .question .resposta{
+       font-size: 1rem;
+    }
+
 }
 
 @media(max-width:375px){
@@ -1130,6 +1134,10 @@ footer .logo{
     }
 
     .question .alertIA{
+       font-size: 0.8rem;
+    }
+
+      .question .resposta{
        font-size: 0.8rem;
     }
 
