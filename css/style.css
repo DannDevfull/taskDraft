@@ -221,10 +221,10 @@ main .hero{
 
 
             & .descricao-tarefa {
-                width: 300px;
-                max-width: 300px;
+                width: 400px;
+                max-width: 400px;
                 word-break: break-all;
-                text-align: center;
+                text-align: justify;
                 color: var(--texto-secundario);
             }
 
@@ -324,6 +324,28 @@ footer{
 }
 
 
+@media (max-width: 940px) {
+   header .menu .btn{
+    padding: 0.6rem 1rem;
+   }
+
+   main .hero .tasks .linha-tarefa{
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+   }
+
+   main .hero .tasks .linha-tarefa{
+    gap: 1.2rem;
+   }
+   main .hero .tasks .linha-tarefa .descricao-tarefa{
+        width: 300px;
+        word-break: break-all;
+        text-align: center;
+   }
+}
+
+
 @media (max-width: 768px) {
    header .menu .btn{
     padding: 0.6rem 1rem;
@@ -339,8 +361,9 @@ footer{
     gap: 1.2rem;
    }
    main .hero .tasks .linha-tarefa .descricao-tarefa{
+        width: 300px;
         word-break: break-all;
-        text-align: justify;
+        text-align: center;
    }
 }
 
@@ -378,6 +401,12 @@ footer{
         font-size: 1.2rem;   
     }
 
+     main .hero .tasks .linha-tarefa .descricao-tarefa{
+        width: 250px;
+        word-break: break-all;
+        text-align: center;
+   }
+
     .hero .tasks .linha-tarefa .editor-titulo:not([hidden]){
         display: flex;
         flex-direction: column;
@@ -411,6 +440,12 @@ footer{
      header .menu .double-edge .rotulo{
         font-size: 1rem;   
     }
+
+     main .hero .tasks .linha-tarefa .descricao-tarefa{
+        width: 200px;
+        word-break: break-all;
+        text-align: center;
+   }
 
 }
 
