@@ -393,9 +393,8 @@ section{
         display: flex;
         flex-direction: column;
         align-items: center;
-        max-width: 16%;
-        width: 25%;
-        max-width: 300px;
+        width: 30%;
+        max-width: 400px;
         height: auto;
         margin: auto;
         padding: 2rem;
@@ -456,6 +455,24 @@ section{
                 font-weight: 700;
             }
 
+            & .buttons-ExAdd{
+                display: flex;
+                flex-direction: row;
+                justify-content: space-around;
+                align-items: center;
+                width: 100%;
+                
+            }
+
+
+            & .conclusionContainer{
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                justify-content: center;
+                gap: 0.4rem;
+            }
+
             & button{
                 display: flex;
                 flex-direction: row;
@@ -484,9 +501,11 @@ section{
 
 #agenda-tarefa {
     width: 100%;
+    margin-top: 8rem;
 
     & h2{
-       font-family:var(--font-corm);
+        text-align: center;
+        font-family:var(--font-corm);
     }
 }
 
@@ -534,7 +553,7 @@ section{
 .agendaTarefas{
     display: flex;
     flex-direction: row;
-    justify-content: space-between;
+    justify-content: space-evenly;
     align-items: center;
     margin: auto;
     gap: 2rem;
@@ -779,6 +798,9 @@ div.rascunhos{
     width: 65%;
     height: auto;
     margin: auto;
+    word-break: break-all;
+    overflow-wrap: break-word;
+    white-space: pre-line;
     line-height: 2rem;
     font-size: 1.2rem;
     font-family: var(--font-man);
@@ -811,6 +833,113 @@ footer .logo{
 
 /* Adicionando Responsividade */
 /* Reponsividade para tablets */
+@media(max-width: 1024px){
+
+    header{
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+    }
+
+    header .logo{
+       display: flex;
+       flex-direction: column;
+       justify-content: center;
+       align-items: center;
+       text-align: center;
+       gap: 1rem;
+    }
+
+    header .change-theme{
+        height: 4rem;
+    }
+
+    .hero .cards{
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        justify-items: center;
+        align-items: center;
+        column-gap: 0px;
+        width: 100%;
+
+        & .card{
+            width: 75%;
+            height: auto;
+        }
+    }
+
+
+    #formTarefa{
+        max-height: 22rem;
+        gap: 0rem;
+        padding: 1rem 4rem;
+    }
+
+    #formTarefa .headerForm{
+        font-size: 1.4rem;
+    }
+    #formTarefa label{
+        font-size: 0.8rem;
+    }
+    
+    #formTarefa input{
+        padding: 0.6rem;
+        border-radius: 0.6rem;
+    }
+
+    #formTarefa input::placeholder{
+        font-size:0.8rem;
+    }
+
+    select{
+        padding: 0.4rem;
+        font-size: 0.8rem;
+    }
+
+    #form-btn{
+        padding: 0.4rem;
+        font-size: 0.6rem;
+    }
+   
+    .createdTasks{
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      justify-self: center;
+      align-items: center;
+
+      & article{
+        width: 75%;
+
+            & p{
+                font-size: 1.2rem;
+            }
+
+            & .buttons-ExAdd{
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 1rem;
+            }
+
+            & .conclusionContainer{
+               display: flex;
+               flex-direction: column;
+               
+                & p{
+                    font-size:1.2rem;
+                }
+
+            }
+      }
+    }
+
+
+    #agenda-tarefa .agendaTarefas{
+        gap: 1rem;
+    }
+}
+
 @media(max-width: 768px){
 
     header{
@@ -887,6 +1016,28 @@ footer .logo{
 
       & article{
         width: 75%;
+
+            & p{
+                font-size: 1.2rem;
+            }
+
+            & .buttons-ExAdd{
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 1rem;
+            }
+
+            & .conclusionContainer{
+               display: flex;
+               flex-direction: column;
+               
+                & p{
+                    font-size:1.2rem;
+                }
+
+            }
       }
     }
 

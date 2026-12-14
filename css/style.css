@@ -221,8 +221,10 @@ main .hero{
 
 
             & .descricao-tarefa {
-               word-break: break-all;
-               text-align: justify;
+                width: 300px;
+                max-width: 300px;
+                word-break: break-all;
+                text-align: center;
                 color: var(--texto-secundario);
             }
 
@@ -233,7 +235,9 @@ main .hero{
                 align-items: center;
                 gap: 0.6rem;
 
-                & div{
+                & .taskName{
+                    width: 100%;
+                    margin: auto;
                     gap: 0.2rem;
 
                     & i{

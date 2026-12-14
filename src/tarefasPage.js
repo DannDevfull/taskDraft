@@ -430,21 +430,26 @@ function RenderizarSubTarefa(subtarefa){
     const status = document.createElement("select");
     const option = document.createElement("option");
     const optionTwo = document.createElement("option");
-    const optionThree = document.createElement("option");
+    const containerbuttons = document.createElement("div");
     const buttonEx = document.createElement("button");
+    const buttonConcluir = document.createElement("button");
 
     titleN3.textContent = subtarefa.texto;
     option.textContent = "Pendente";
     optionTwo.textContent = "Em andamento";
-    optionThree.textContent = "Concluídas";
     prioridade.textContent = subtarefa.prioridade;
     buttonEx.textContent = "Excluir tarefa";
+    buttonConcluir.textContent = "Finalizar tarefa";
+    containerbuttons.append(
+        buttonEx,
+        buttonConcluir
+    )
+    containerbuttons.classList.add("buttons-ExAdd");
 
 
     // Possibilitando e atualizando as opções de status
     status.appendChild(option);
     status.appendChild(optionTwo);
-    status.appendChild(optionThree);
     status.value = subtarefa.status;
 
     status.addEventListener("change", () =>{
@@ -452,6 +457,39 @@ function RenderizarSubTarefa(subtarefa){
         atualizarStatusCards();
         atualizarAgendaStatus();
         salvarLista();
+    })
+
+
+
+    function mostrarConclusao(){
+        const container = document.createElement("div");
+        const icon = document.createElement("i");
+        const message = document.createElement("p");
+
+      
+
+        message.textContent = "Tarefa Concluída!";
+        icon.classList.add("fa-solid", "fa-square-check");
+        container.classList.add("conclusionContainer");
+        
+        container.appendChild(message);
+        container.appendChild(icon);
+        article.appendChild(container);
+
+
+        // Esse método remove todos os elementos filhos atuais do article e coloca os recebidos como argumento.
+        article.replaceChildren(titleN3, container, buttonEx);
+    }
+
+    // Finalizar tarefa
+    buttonConcluir.addEventListener("click", () =>{
+        subtarefa.status = "Concluídas";
+        
+        atualizarStatusCards();
+        atualizarAgendaStatus();
+        mostrarConclusao();
+        salvarLista();
+
     })
 
 
@@ -473,12 +511,18 @@ function RenderizarSubTarefa(subtarefa){
     })
 
 
-
-
-    article.appendChild(titleN3);
-    article.appendChild(status);
-    article.appendChild(prioridade);
-    article.appendChild(buttonEx);
+    // Validação dos status e, consequentemente, de sua estrutura 
+    if( subtarefa.status === "Concluídas"){
+        mostrarConclusao();
+    }else{
+        // O método append permite adicionar vários filhos de uma vez. Isso equivale ao appendchild
+        article.append(
+            titleN3,
+            status,
+            prioridade,
+           containerbuttons
+        );
+    }
 
     createdTask.appendChild(article);
 
@@ -567,10 +611,6 @@ function atualizarStatusCards(){
     concluídas.textContent = comparandoTarefas.subtarefas.filter(item => item.status === "Concluídas").length;
 
 } 
-
-
-
-
 
 
 
