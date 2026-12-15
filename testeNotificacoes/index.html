@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>TesteNotificações</title>
+    </head>
+    <body>
+        <button type="button" id="testar">
+            Testar notificação
+        </button>
+
+        <p id="resultado" role="status"></p>
+
+        <script>
+            const botao = document.querySelector("#testar");
+            const resultado = document.querySelector("#resultado");
+
+            // Async declara uma função assíncrona que sempre retorna uma Promise e permite utilizar a palavra await
+            async function testarAviso(){
+                // A propriedade do objeto window retorna um valor Booleano que indica se estamos em um contexto seguro pelo navegador
+                // Aqui encerra a operação se ela estiver em um contexto inseguro
+                if(!window.isSecureContext){
+                    resultado.textContent = "Use HTTPS ou Localhost";
+                    return;
+                }
+
+                if(!("Notifications" in window) || !("serviceWorker" in navigator)){
+                    resultado.textContent = "Recurso indisponível neste navegador";
+                    return;
+                }
+
+                try{
+                    // O try Delimita um conjunto de intruções
+                    // Notification é uma interface disponibilizada pelo navegador
+                    // permission é um propriedade padrão dessa interface e o seu valor é definido pelo navegador
+                    let permissao = Notification.permission;
+
+                    // "default" O usuário não concedeu nem recusou a autorização
+                    if(permissao === "default"){
+
+                        // Esse é o método (requestPermission()) necessário por solicitar a permissão para o usuário
+                        // O await aguarda a resolução dessa Promisse antes de execução das próximas instruções
+                        permissao = await Notification.requestPermission();
+                    }
+
+                    // "granted" O usuário autorizou as notificações
+                    if(permissao !== "granted"){
+                        resultado.textContent = "Sem autorização para notificar";
+                        return;
+                    }
+
+
+
+                    // Exibindo a notificação
+
+                    // - navigator disponibiliza recursos do navegador.
+                    // - serviceWorker permite acessar o gerenciamento dos Service Workers.
+                    // - register() solicita o registro do arquivo informado.
+                    await navigator.serviceWorker.register("./sw.js");
+
+                    const registro = await navigator.serviceWorker.ready;
+
+                    const aviso = {
+                        texto: "Revisar a tag article",
+                        motivo: "Vence amanhã!",
+                    };
+
+                    await registro.showNotification("taskord",{
+                        body: aviso.texto + " . " + aviso.motivo,
+                    });
+
+                    resultado.textContent = "Pedido de exibição aceito!";
+
+                    // O catch consegue capturar um erro da Promise, inclusive a rejeitada
+                } catch(erro){
+                    resultado.textContent = "Falha ao notificar." + erro.message;
+                }
+            }
+
+            botao.addEventListener("click", testarAviso)
+
+        </script>
+    </body>
+</html>
