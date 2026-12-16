@@ -6,15 +6,81 @@
         <title>TesteNotificações</title>
     </head>
     <body>
-        <button type="button" id="testar">
-            Testar notificação
-        </button>
+       <label for="hora">Avisar a partir das:</label>
+       <input
+        id="hora" 
+        type="time"
+        value="09:00"
+        required
+       >
+       <button type="button" id="testar">
+            Salvar e ativar
+       </button>
+       <button type="button" id="desativar">
+            Desativar
+       </button>
 
-        <p id="resultado" role="status"></p>
+       <p id="resultado" role="status"></p>
+
+
+        <script src="/src/avisos.js"></script>
 
         <script>
+            const campoHora = document.querySelector("#hora");
             const botao = document.querySelector("#testar");
+            const desligar = document.querySelector("#desativar");
             const resultado = document.querySelector("#resultado");
+            const chaveHora = "Taskord:horaAvisos";
+
+            // Salvando o horário escolhido com o identificador guardado em chaveHora
+            localStorage.setItem(chaveHora, campoHora.value);
+
+
+            function desativarAvisos(){
+                localStorage.removeItem(chaveHora); // O método removeItem() remove o item associado a chave usada
+                resultado.textContent = "Lembretes desativados";
+            }
+
+
+            // Verificando o horário atual
+            const agora = new Date();
+            const horaAndMin = agora.toTimeString();
+            const horaAtual = horaAndMin.slice(0,5);
+
+            const hora = localStorage.getItem(chaveHora);
+
+            if(horaAtual < hora){
+                return;
+            }
+           
+
+            // impedindo notificações repetidas
+            // Função responsável por determinar se determinado aviso pode ser enviado
+            async function enviarSeNovo(aviso){
+                const chave = "Taskord:enviado:"
+                    + aviso.tarefa.Id + ":"
+                    + aviso.subtarefaId;
+
+                const versao = aviso.data + "|" + aviso.motivo;
+
+                if(localStorage.getItem(chave) === versao){
+                    return false;
+                }
+
+                await registro.showNotification("Taskord", {
+                    body: aviso.nome + " . "
+                        + aviso.texto + " . "
+                        + aviso.motivo,
+
+                        tag: chave
+                });
+
+                localStorage.setItem(chave, versao);
+
+                return true;
+            }
+
+
 
             // Async declara uma função assíncrona que sempre retorna uma Promise e permite utilizar a palavra await
             async function testarAviso(){
@@ -25,13 +91,29 @@
                     return;
                 }
 
-                if(!("Notifications" in window) || !("serviceWorker" in navigator)){
+                if(!("Notification" in window) || !("serviceWorker" in navigator)){
                     resultado.textContent = "Recurso indisponível neste navegador";
                     return;
                 }
 
                 try{
                     // O try Delimita um conjunto de intruções
+
+
+                    const textoSalvo = localStorage.getItem("ListaTarefas");
+                    const tarefas = JSON.parse(textoSalvo ?? "[]");
+                    const avisos = criarAvisos(tarefas);
+
+                    console.table(avisos);
+
+                    if(avisos.length === 0){
+                        resultado.textContent = "Nunhum prazo urgente.";
+                        return;
+                    }
+
+
+
+
                     // Notification é uma interface disponibilizada pelo navegador
                     // permission é um propriedade padrão dessa interface e o seu valor é definido pelo navegador
                     let permissao = Notification.permission;
@@ -61,16 +143,14 @@
 
                     const registro = await navigator.serviceWorker.ready;
 
-                    const aviso = {
-                        texto: "Revisar a tag article",
-                        motivo: "Vence amanhã!",
-                    };
+                    for( const aviso of avisos){
+                        await registro.showNotification("Taskord", {
+                            body: aviso.nome + " . " + aviso.texto + " . " + aviso.motivo,
+                            tag: "Taskord" + aviso.tarefaId + "-" + aviso.subtarefaId
+                        });
+                    }
 
-                    await registro.showNotification("taskord",{
-                        body: aviso.texto + " . " + aviso.motivo,
-                    });
-
-                    resultado.textContent = "Pedido de exibição aceito!";
+                    resultado.textContent = "Pedidos de exibição aceitos: " + avisos.length;
 
                     // O catch consegue capturar um erro da Promise, inclusive a rejeitada
                 } catch(erro){
