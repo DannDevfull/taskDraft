@@ -534,11 +534,18 @@ function RenderizarSubTarefa(subtarefa){
 
 
 function RenderizarRascunhos(rascunhos){
+    const container = document.createElement("div");
     const article = document.createElement("article");
     const areaCreated = document.querySelector(".rascunhos");
+    const divOculta = areaCreated.querySelector(".oculto");
     const CampoDeTexto = document.createElement("textarea");
     const buttonDelete = document.createElement("button");
+    const buttonDoc = document.createElement("button");
+    const buttonAnexarDoc = document.querySelector("#anexarDoc");
 
+    container.classList.add("buttonClasses");
+    buttonDoc.textContent = "Anexar Documentos";
+    buttonDoc.classList.add("DocAdd");
     buttonDelete.classList.add("delete-btn");
     buttonDelete.textContent = "Excluir Rascunho";
 
@@ -551,9 +558,35 @@ function RenderizarRascunhos(rascunhos){
     });
 
     salvarLista();
+    container.append(
+        buttonDelete,
+        buttonDoc,
+    )
     article.appendChild(CampoDeTexto);
-    article.appendChild(buttonDelete);
+    article.appendChild(container);
     areaCreated.appendChild(article);
+
+
+
+    // Anexando documento
+    buttonDoc.addEventListener("click", () =>{
+        divOculta.classList.remove("oculto");
+    }) 
+
+    // Salvar Documento no LocalStorage
+    buttonAnexarDoc.addEventListener("click", () =>{
+        
+    })
+
+    // Permitindo sair ao clicar fora dele
+    divOculta.addEventListener("click", (evento) =>{
+        if(evento.target === divOculta){
+            divOculta.classList.add("oculto");
+            buttonDoc.focus();
+            salvarLista();
+        }
+    })
+
 
 
     // Excluindo tarefa

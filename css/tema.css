@@ -1,18 +1,18 @@
 .dark-theme {
-    --Bg-color: #1B2433;
-    --superficie: #263449;
+    --Bg-color: #141414;
+    --superficie: #252525;
     --text-color: #F4F1EB;
     --texto-secundario: #B9C4D2;
-    --high: #fdab1d;
+    --high: #6150FE;
     --texto-sobre-destaque: #211A0F;
 }
 
 .light-theme {
-    --Bg-color: #FAF7F2;
-    --superficie: #FFFFFF;
-    --text-color: #25211D;
+    --Bg-color: #F8F8F8;
+    --superficie: #c9c9c9;
+    --text-color: #0F0F0F;
     --texto-secundario: #59616A;
-    --high: #e04f16;
+    --high: #4E40FD;
     --texto-sobre-destaque: #FFFFFF;
 }
 

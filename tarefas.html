@@ -131,6 +131,19 @@
                     <button class="btn-rascunho">Criar rascunhos</button>
                 </div>
                  <div class="rascunhos">
+                    <div id="overlay"  class="oculto">
+                        <form action="/"  id="formTarefa"  hidden>
+                            <label for="documento">Anexe o seu arquivo aqui</label>
+                            <input 
+                                type="file"
+                                id="documento"
+                                name="documento"
+                                multiple
+                                accept=".pdf, .doc, .docx, .txt, .png, .jpg, .jpeg, .webp"
+                                >
+                                <button type="submit" id="anexarDoc">Anexar</button>
+                        </form>
+                    </div>
                         <!-- 
                             Os campos de rascunhos devem ser criados com o JS dentro da div: rascunhos. 
                         -->
@@ -169,6 +182,8 @@
 
         <script src="https://js.puter.com/v2/"></script>
         <script src="./src/avisos.js"></script>
+        <script defer src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.13.1/mammoth.browser.min.js"></script>
+        <script src="src/anexos.js"></script>
         <script src="src/tarefasPage.js"></script>
     </body>
 </html>
