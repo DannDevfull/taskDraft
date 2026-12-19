@@ -176,7 +176,8 @@ section{
         justify-content: center;
         align-items: start;
         border: 1px solid var(--borda);
-        background: var(--superficie);
+        background: 
+            linear-gradient(to right, var(--superficie), var(--Bg-color));
         width: 50%;
         max-width: 300px;
         height: auto;
@@ -687,7 +688,6 @@ section{
                 flex-direction: row;
                 justify-content: center;
                 align-items: center;
-                width: 25%;
                 padding: 0.4rem;
                 border-radius: 0.8rem;
                 color: var(--text-color);
@@ -968,6 +968,10 @@ footer .logo{
     #agenda-tarefa .agendaTarefas{
         gap: 1rem;
     }
+
+    .tasks .rascunhos article .buttonClasses{
+        width: 75%;
+    }
 }
 
 @media(max-width: 768px){
@@ -1141,6 +1145,14 @@ footer .logo{
         flex-direction: column;
         align-items: center;
         gap: 1rem;
+    }
+
+    .tasks .rascunhos article .buttonClasses {
+       display: flex;
+       flex-direction: column-reverse;
+       align-items: center;
+       justify-content: center;
+       gap: 1rem;
     }
 
     .question .inteligenciaArtificial{
