@@ -558,51 +558,68 @@ function RenderizarRascunhos(rascunhos){
     });
 
     salvarLista();
-    container.append(
-        buttonDelete,
-        buttonDoc,
-    )
+    container.append(buttonDelete)
+
     article.appendChild(CampoDeTexto);
+    
+    const painel = criarPainelAnexar(
+        comparandoTarefas.id,
+        rascunhos.id
+    );
+
+    article.appendChild(painel)
+
     article.appendChild(container);
+
     areaCreated.appendChild(article);
 
 
 
-    // Anexando documento
-    buttonDoc.addEventListener("click", () =>{
-        divOculta.classList.remove("oculto");
-    }) 
-
-    // Salvar Documento no LocalStorage
-    buttonAnexarDoc.addEventListener("click", () =>{
-        
-    })
-
-    // Permitindo sair ao clicar fora dele
-    divOculta.addEventListener("click", (evento) =>{
-        if(evento.target === divOculta){
-            divOculta.classList.add("oculto");
-            buttonDoc.focus();
-            salvarLista();
-        }
-    })
-
-
-
     // Excluindo tarefa
-    buttonDelete.addEventListener("click", ()=>{
-        article.remove();
-        const indice = comparandoTarefas.novoRascunho.findIndex((rascunho) =>{
-            return rascunho.id === rascunhos.id;
-        });
+    buttonDelete.addEventListener("click", async () => {
+    if (painel.disabled) return;
 
-        if(indice != -1){
-            comparandoTarefas.novoRascunho.splice(indice, 1);
-        }else{
-            console.log("Indíce -1 encontrado");
-        }
+    if (!confirm("Excluir este rascunho e seus anexos?")) {
+        return;
+    }
+
+    const lista = comparandoTarefas.novoRascunho;
+
+    const indice = lista.findIndex(item => {
+        return item.id === rascunhos.id;
+    });
+
+    if (indice === -1) return;
+
+    lista.splice(indice, 1);
+
+    try {
         salvarLista();
-    })
+
+    } catch (erro) {
+        lista.splice(indice, 0, rascunhos);
+
+        alert("Não foi possível salvar a exclusão.");
+
+        return;
+    }
+
+    article.remove();
+
+    try {
+        await limparAnexos(
+            comparandoTarefas.id,
+            rascunhos.id
+        );
+
+    } catch (erro) {
+        console.error(erro);
+
+        alert(
+            "Rascunho excluído, mas a limpeza dos anexos falhou."
+        );
+    }
+});
 
 }
 if(comparandoTarefas){

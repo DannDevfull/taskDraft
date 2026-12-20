@@ -683,6 +683,97 @@ section{
                 font-size: 1rem;
             }
 
+            & .rascunhos .anexos,
+            .previa-anexo {
+                width: 75%;
+                min-width: 0;
+                margin: 0.5rem auto;
+                padding: 1rem;
+                background: var(--superficie);
+                color: var(--text-color);
+                border: 1px solid var(--borda);
+                border-radius: 0.6rem;
+                font-family: var(--font-man);
+            }
+
+            .anexos > button {
+                margin: 0.5rem 0;
+            }
+
+            .anexos p {
+                font-size: 0.9rem;
+                color: var(--texto-secundario);
+            }
+
+            .anexos li {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+                align-items: center;
+                margin-top: 0.7rem;
+            }
+
+            .anexos li span {
+                flex: 1 1 12rem;
+                overflow-wrap: anywhere;
+            }
+
+            .anexos button,
+            .previa-anexo button {
+                background: var(--Bg-color);
+                color: var(--text-color);
+                border: 1px solid var(--borda);
+                border-radius: 0.5rem;
+                padding: 0.65rem;
+                cursor: pointer;
+            }
+
+            .anexos > button:first-of-type,
+            .anexos button:hover {
+                border-color: var(--high);
+            }
+
+            .anexos :focus-visible,
+            .previa-anexo :focus-visible {
+                outline: 3px solid var(--high);
+                outline-offset: 2px;
+            }
+
+            .previa-anexo {
+                margin: auto;
+                max-height: 85vh;
+            }
+
+            .previa-anexo::backdrop {
+                background: #0009;
+            }
+
+            .previa-anexo div {
+                margin-top: 1rem;
+                white-space: pre-wrap;
+                overflow-wrap: anywhere;
+            }
+
+            .previa-anexo iframe {
+                width: 100%;
+                height: 65vh;
+            }
+
+            .previa-anexo img {
+                max-width: 100%;
+                max-height: 65vh;
+            }
+
+
+
+            & .buttonClasses{
+                display: flex;
+                flex-direction: row;
+                justify-content: space-between;
+                align-content: center;
+                margin-top: 0.4rem;
+            }
+
             & .delete-btn{
                 display: flex;
                 flex-direction: row;
@@ -703,30 +794,6 @@ section{
                 color: var(--high);
             }
 
-            .buttonClasses{
-                display: flex;
-                flex-direction: row;
-                width: 50%;
-                justify-content: space-between;
-                align-content: center;
-                margin-top: 0.4rem;
-
-                & .DocAdd{
-                    background-color: var(--superficie);
-                    border: 1px solid var(--borda);
-                    border-radius: 0.8rem;
-                    padding: 0.8rem;
-                    color: var(--text-color);
-                    font-size: 0.8rem;
-                    font-weight: 200;
-                    cursor: pointer;
-                    transition: 0.3s ease;
-                }
-
-                & .DocAdd:hover{
-                    color: var(--high);
-                }
-            }
         }
     }
 

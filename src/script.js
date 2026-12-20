@@ -87,14 +87,43 @@ function renderizarTarefa(tarefa) {
             editorDelete.hidden = false;
             excluir.hidden = true;
 
-            aceitarDelete.addEventListener("click", () =>{
-                const indice = listaObjetos.findIndex(item => item.id === tarefa.id);
-                if (indice !== -1) {
-                    listaObjetos.splice(indice, 1);
+           aceitarDelete.onclick = async () => {
+                listaObjetos = JSON.parse(
+                    localStorage.getItem("ListaTarefas") || "[]"
+                );
+
+                const indice = listaObjetos.findIndex(item => {
+                    return item.id === tarefa.id;
+                });
+
+                if (indice === -1) return;
+
+                const [removida] = listaObjetos.splice(indice, 1);
+
+                try {
                     salvarTarefas();
+
+                } catch (erro) {
+                    listaObjetos.splice(indice, 0, removida);
+
+                    alert("Não foi possível salvar a exclusão.");
+
+                    return;
                 }
+
                 linha.remove();
-            })
+
+                try {
+                    await limparAnexos(tarefa.id);
+
+                } catch (erro) {
+                    console.error(erro);
+
+                    alert(
+                        "Tarefa excluída, mas a limpeza dos anexos falhou."
+                    );
+                }
+            };
 
             cancelarDelete.addEventListener("click", ()=>{
                 editorDelete.hidden = true;
@@ -141,17 +170,6 @@ form.addEventListener('submit', function(evento){
 });
 
     
-
-
-
-
-
-
-
-
-
-
-       
 
 
 function salvarTarefas(){
