@@ -683,6 +683,14 @@ section{
                 font-size: 1rem;
             }
 
+            & .anexos{
+               display: flex;
+               flex-direction: column;
+               align-items: center;
+               justify-content: center;
+               text-align: center;
+            }
+
             & .rascunhos .anexos,
             .previa-anexo {
                 width: 75%;
@@ -705,6 +713,13 @@ section{
                 color: var(--texto-secundario);
             }
 
+            .anexos ul{
+                padding: 1rem;
+                margin-top: 1.4rem;
+                border: 1px solid var(--borda);
+                border-radius: 1rem;
+            }
+
             .anexos li {
                 display: flex;
                 flex-wrap: wrap;
@@ -714,8 +729,13 @@ section{
             }
 
             .anexos li span {
+                text-align: start;
                 flex: 1 1 12rem;
                 overflow-wrap: anywhere;
+            }
+
+            .anexos li .buttonArquivo{
+               
             }
 
             .anexos button,
@@ -770,6 +790,8 @@ section{
                 display: flex;
                 flex-direction: row;
                 justify-content: space-between;
+                align-items: start;
+                width: 75%;
                 align-content: center;
                 margin-top: 0.4rem;
             }
@@ -780,6 +802,7 @@ section{
                 justify-content: center;
                 align-items: center;
                 padding: 0.4rem;
+                max-height: 3rem;
                 border-radius: 0.8rem;
                 color: var(--text-color);
                 border: 1px solid var(--borda);
@@ -1147,6 +1170,31 @@ footer .logo{
     #agenda-tarefa .agendaTarefas{
         gap: 1rem;
     }
+
+      .anexos ul{
+        padding: 1rem;
+        margin-top: 1.4rem;
+        border: 1px solid var(--borda);
+        border-radius: 1rem;
+                
+     }
+
+    .anexos li {
+        display: flex;
+        flex-direction: column;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        align-items: center;
+        margin-top: 1rem;
+    }
+
+    .anexos li #nameArquivo{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex:  1 1 4rem;
+    }
+
 }
 
 /* Responsividade para diferentes celulares */
@@ -1219,7 +1267,7 @@ footer .logo{
        flex-direction: column-reverse;
        align-items: center;
        justify-content: center;
-       gap: 1rem;
+       gap: 2rem;
     }
 
     .question .inteligenciaArtificial{
@@ -1404,18 +1452,6 @@ footer .logo{
 
 
 }
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

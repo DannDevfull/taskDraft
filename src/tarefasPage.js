@@ -558,16 +558,18 @@ function RenderizarRascunhos(rascunhos){
     });
 
     salvarLista();
-    container.append(buttonDelete)
-
+    
     article.appendChild(CampoDeTexto);
     
     const painel = criarPainelAnexar(
         comparandoTarefas.id,
         rascunhos.id
     );
-
-    article.appendChild(painel)
+    
+    container.append(
+        buttonDelete,
+        painel
+    )
 
     article.appendChild(container);
 
