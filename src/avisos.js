@@ -51,8 +51,8 @@ function criarAvisos(tarefas, agora = new Date()){
             if(motivo === null) continue; // Aqui nós temos outra instrução nativa do JS. Ela interrompe a repetição atual e avança para a próxima repetição do laço
 
             avisos.push({
-                tarefasId: tarefa.Id,
-                subtarefaId: subtarefa.Id,
+                tarefasId: tarefa.id,
+                subtarefaId: subtarefa.id,
                 nome: nome,
                 texto: subtarefa.texto,
                 data: subtarefa.data,

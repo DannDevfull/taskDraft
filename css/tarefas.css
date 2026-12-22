@@ -209,8 +209,6 @@ section{
 
 
 
-
-
 /* Estilização da seção notes */
 
 .notes .addTask{
@@ -377,7 +375,6 @@ section{
     }
 }
 
-
 .createdTasks{
     display: flex;
     flex-direction: row;
@@ -497,7 +494,6 @@ section{
 }
 
 
-
 #agenda-tarefa {
     width: 100%;
     margin-top: 8rem;
@@ -605,10 +601,6 @@ section{
         }
     }
 }
-
-
-
-
 
 
 
@@ -734,10 +726,7 @@ section{
                 overflow-wrap: anywhere;
             }
 
-            .anexos li .buttonArquivo{
-               
-            }
-
+        
             .anexos button,
             .previa-anexo button {
                 background: var(--Bg-color);
@@ -831,13 +820,6 @@ div.rascunhos{
 
 
 
-
-
-
-
-
-
-
 .question{
   display: flex;
   flex-direction: column;
@@ -927,9 +909,7 @@ div.rascunhos{
 }
 
 
-
 /* Estilizando o Footer */
-
 footer .logo{
     display: flex;
     flex-direction: column;
@@ -948,7 +928,6 @@ footer .logo{
         font-size: 0.8rem;
     }
 }
-
 
 /* Adicionando Responsividade */
 /* Reponsividade para tablets */

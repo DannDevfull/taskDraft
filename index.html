@@ -11,13 +11,26 @@
     <body class='dark-theme'>
         <header>
             <div class="title">
-                <a href="#">
-                    <h1>Task<span class="letraAnimada"></span>rd</h1>
-                </a>
+                    <details id="central-avisos">
+                        <summary class="rotulo">
+                            <i class="fa-solid fa-bell"></i>
+                            <span>Avisos</span>
+                            <span id="contador-avisos">0</span>
+                        </summary>
+                        <div class="painel-avisos">
+                            <h3>Seus avisos</h3>
+                            <ul id="lista-avisos">
+                            </ul>
+                        </div>
+                    </details>
 
-                <button class="change-theme">
-                     <i class="fa-solid fa-moon" id="icon"></i>
-                </button>
+                    <a href="#">
+                        <h1>Task<span class="letraAnimada"></span>rd</h1>
+                    </a>
+                
+                    <button class="change-theme">
+                         <i class="fa-solid fa-moon" id="icon"></i>
+                    </button>
             </div>
           
             
@@ -97,5 +110,7 @@
 
         <script src="src/anexos.js"></script>
         <script src="src/script.js"></script>
+        <script src="src/avisos.js"></script>
+        <script type="module" src="src/central.js"></script>
     </body>
 </html>

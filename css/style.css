@@ -32,6 +32,9 @@ header{
         & .title{
             display: flex;
             justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            position: relative;
             width: 75%;
             margin: auto;
             margin-top: 1rem;
@@ -56,27 +59,96 @@ header{
            }
 
 
-           & .change-theme{
+                details{
+                    position: relative;
+                }
+
+                details .rotulo{
+                    display: flex;
+                    flex-direction: row;
+                    justify-content: start;
+                    align-items: center;
+                    font-family: var(--font-man);
+                    gap: 1rem;
+                    font-size: 1.2rem;
+                    white-space: nowrap;
+                    transition: 0.3s ease-in-out;
+                    cursor: pointer;
+                }
+
+                details .rotulo:hover{
+                  font-weight: 700;
+                  color: var(--high);
+                }
+
+
+                details .painel-avisos{
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: center;
+                    align-content: center;
+                    text-align: left;
+                    gap: 0.4rem;
+                    position: absolute;
+                    top: 100%;
+                    left: 0;
+                    width: 20rem;
+                    max-width: 85vw;
+                    max-height: 50vh;
+                    overflow-y: auto;
+                    margin-top: 0.6rem;
+                    padding: 1rem;
+                    background-color: var(--superficie);
+                    border: 0.1rem solid var(--borda);
+                    border-radius: 0.8rem;
+                    overflow-wrap: break-word;
+                    z-index: 10;
+                }
+
+                details .painel-avisos ul  {
+                   display: flex;
+                   flex-direction: column;
+                   row-gap: 0.6rem;
+                   list-style: none;
+                }
+                
+                details .painel-avisos ul a {
+                    color: var(--text-color);
+                    transition: 0.3s ease-in-out;
+                }
+
+                details .painel-avisos ul a:hover {
+                    color: var(--high);
+                    font-weight: 900;
+                    transform: translateY(-4px);
+                }
+
+                
+
+
+            
+            & .change-theme{
                 display: flex;
                 flex-direction: row;
                 justify-content: center;
                 align-items: center;
-                max-width: 4rem;
+                width: 3.5rem;
+                height: 3.5rem;
+                flex-shrink: 0; /* Impede que o flexbox esprema o círculo quando a tela diminui*/
                 background-color: var(--superficie);
                 color: var(--text-color);
-                width: 12%;
-                border-radius: 0.6rem;
+                border-radius: 50%;
                 transition: 0.5s ease;
                 cursor: pointer;
-           }
+            }
 
-           & .change-theme:hover{
+            & .change-theme:hover{
             background-color: var(--high);
             color: var(--texto-sobre-destaque);
             box-shadow: 0 0 20px var(--high);
             border: 0.1rem solid var(--text-color);
             transform: translateY(-4px);
-           }
+            }
         }
 
        
@@ -325,6 +397,18 @@ footer{
 
 
 @media (max-width: 940px) {
+
+   header .title{
+        width: 90%;
+   }
+
+   header .title details .painel-avisos #lista-avisos  {
+        display: flex;
+        row-gap: 0.9rem;
+        width: 100%;
+        font-size: 0.9rem;
+    }
+
    header .menu .btn{
     padding: 0.6rem 1rem;
    }
@@ -347,6 +431,46 @@ footer{
 
 
 @media (max-width: 768px) {
+
+    header .title{
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+
+    header .title > a{
+        order: -1;
+        width: 100%;
+        text-align: center;
+    }
+
+    header .title h1{
+        display: inline-block;
+        padding: 0.5rem 1.8rem;
+    }
+
+    header .title details{
+        position: static;
+    }
+
+    header .title details .rotulo  {
+        display: flex;
+        gap: 0.5rem;
+        width: auto;
+        font-size: 1rem;
+    }
+
+    header .title details .painel-avisos{
+        width: 100%;
+        max-width: 100%;
+    }
+
+    header .title .change-theme{
+        width: 3rem;
+        height: 3rem;
+    }
+
+
    header .menu .btn{
     padding: 0.6rem 1rem;
    }
@@ -367,12 +491,15 @@ footer{
    }
 }
 
-
-
 @media (max-width: 480px){
 
-    header  .change-theme{
-        padding: 0.6rem 2rem;
+    header .title{
+        width: 90%;
+    }
+
+    header .title h1{
+        padding: 0.4rem 1.4rem;
+        font-size: 1.5rem;
     }
 
     header .menu{
