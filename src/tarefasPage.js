@@ -428,6 +428,12 @@ function RenderizarSubTarefa(subtarefa){
     // Criando as Subtarefas
     const createdTask = document.querySelector(".createdTasks");
     const article = document.createElement("article");
+
+    article.id = "subtarefa-" + subtarefa.id;
+
+    // Essa propriedade determina como um elementos pode receber foco pelo navegador ou Js 
+    article.tabIndex = -1;
+
     const titleN3 = document.createElement("h3");
     const prioridade = document.createElement("p");
     const status = document.createElement("select");

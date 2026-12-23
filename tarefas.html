@@ -17,10 +17,33 @@
             <a href="index.html" class="homePage">
                 <i class="fa-solid fa-arrow-left"></i>
             </a>
+
             <div class="logo">
                 <h1 id="h1-header">Task<span class="letraAnimada"></span>rd</h1>
                 <div id="tarefaName"></div>
             </div>
+
+            <details id="central-avisos">
+                <summary class="rotulo">
+                    <i class="fa-solid fa-bell"></i>
+                    <span>Avisos</span>
+                    <span id="contador-avisos">0</span>
+                </summary>
+                <div class="painel-avisos">
+                    <h3>Seus avisos</h3>
+
+                    <button id="ler-todos" type="button">
+                        Marcar todos como lidos
+                    </button>
+
+                    <p id="sem-avisos" hidden>
+                        Nenhum prazo urgente
+                    </p>
+                    
+                    <ul id="lista-avisos">
+                    </ul>
+                </div>
+            </details>
 
             <button class="change-theme">
                 <i class="fa-solid fa-moon" id="icon"></i>
@@ -185,5 +208,6 @@
         <script defer src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.13.1/mammoth.browser.min.js"></script>
         <script src="src/anexos.js"></script>
         <script src="src/tarefasPage.js"></script>
+        <script type="module" src="src/central.js"></script>
     </body>
 </html>

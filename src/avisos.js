@@ -23,6 +23,8 @@ function classificarPrazo( subtarefa, agora = new Date()){
 
     if(dias === 1) return "Vence amanhã!";
 
+    if(dias === 2 ) return "Vence em dois dias.";
+
     return null;
 }
 
