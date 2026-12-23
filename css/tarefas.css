@@ -48,7 +48,7 @@ body{
 header{
     display: flex;
     flex-direction: row;
-    justify-content: center;
+    justify-content: space-around;
     width: 92%;
     max-width: 1920px;
     margin: auto;
@@ -108,27 +108,102 @@ header{
     font-weight: 300;
 }
 
-
-.change-theme{
+.theme-avisos{
     display: flex;
-    flex-direction: row;
+    flex-direction: column-reverse;
     justify-content: center;
     align-items: center;
-    height: auto;
-    width: 5%;
-    border-radius: 50%;
-    background-color: var(--superficie);
-    color: var(--text-color);
-    transition: 0.5s ease;
-    cursor: pointer;
-}
+    gap: 0.75rem;
+    flex-shrink: 0;
+    
 
-.change-theme:hover{
-    color: var(--texto-sobre-destaque);
-    transform: translateY(-4px);
-    border: 0.1rem solid var(--text-color);
-    background-color: var(--high);
-    box-shadow: 0 0 20px var(--high);
+    details{
+        position: relative;
+    }
+
+    details .rotulo{
+        display: flex;
+        flex-direction: row;
+        justify-content: start;
+        align-items: center;
+        font-family: var(--font-man);
+        gap: 1rem;
+        font-size: 1.2rem;
+        white-space: nowrap;
+        transition: 0.3s ease-in-out;
+        cursor: pointer;
+    }
+
+    details .rotulo:hover{
+        font-weight: 700;
+        color: var(--high);
+    }
+
+
+    details .painel-avisos{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-content: center;
+        text-align: left;
+        gap: 0.4rem;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: 20rem;
+        max-width: 85vw;
+        max-height: 50vh;
+        overflow-y: auto;
+        margin-top: 0.6rem;
+        padding: 1rem;
+        background-color: var(--superficie);
+        border: 0.1rem solid var(--borda);
+        border-radius: 0.8rem;
+        overflow-wrap: break-word;
+        z-index: 10;
+    }
+
+    details .painel-avisos ul  {
+        display: flex;
+        flex-direction: column;
+        row-gap: 0.6rem;
+        list-style: none;
+    }
+    
+    details .painel-avisos ul a {
+        color: var(--text-color);
+        transition: 0.3s ease-in-out;
+    }
+
+    details .painel-avisos ul a:hover {
+        color: var(--high);
+        font-weight: 900;
+        transform: translateY(-4px);
+    }
+
+    
+    .change-theme{
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        height: 3.5rem;
+        width:3.5rem;
+        flex-shrink: 0;
+        border-radius: 50%;
+        background-color: var(--superficie);
+        color: var(--text-color);
+        transition: 0.5s ease;
+        cursor: pointer;
+    }
+    
+    .change-theme:hover{
+        color: var(--texto-sobre-destaque);
+        transform: translateY(-4px);
+        border: 0.1rem solid var(--text-color);
+        background-color: var(--high);
+        box-shadow: 0 0 20px var(--high);
+    }
 }
 
 
@@ -1049,6 +1124,32 @@ footer .logo{
         display: flex;
         flex-direction: row;
         align-items: center;
+        position: relative;
+    }
+
+    .theme-avisos{
+        gap: 0.5rem;
+    }
+
+    .theme-avisos details{
+        position: static;
+    }
+
+    .theme-avisos details .rotulo{
+        gap: 0.5rem;
+        font-size: 1rem;
+    }
+
+    .theme-avisos details .painel-avisos{
+        left: 0;
+        right: 0;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .theme-avisos .change-theme{
+        width: 3rem;
+        height: 3rem;
     }
 
     header .logo{
@@ -1177,7 +1278,56 @@ footer .logo{
 }
 
 /* Responsividade para diferentes celulares */
+@media (min-width: 693px) {
+    body > header .logo h1 {
+        font-size: 1.75rem;
+    }
+
+    .tarefaName h2 {
+        font-size: 2.25rem;
+    }
+
+    main > section {
+        margin-bottom: 3rem;
+    }
+
+    .cards {
+        margin: 1.25rem 0 0;
+    }
+
+    .notes .addTask {
+        margin-bottom: 1.25rem;
+    }
+
+    .notes .btnTask {
+        padding: 0.5rem 1rem;
+    }
+
+    .createdTasks {
+        gap: 1.5rem;
+        margin-bottom: 3rem;
+    }
+
+    .createdTasks:not(:has(> article)) {
+        margin-bottom: 0;
+    }
+
+    .agendaTarefas, .tasks .rascunhos, .inteligenciaArtificial {
+        margin-top: 1.25rem;
+    }
+}
+
 @media(max-width:500px){
+
+    .theme-avisos details .rotulo{
+        gap: 0.4rem;
+        font-size: 0.85rem;
+    }
+
+    .theme-avisos details .painel-avisos{
+        padding: 0.85rem;
+        font-size: 0.9rem;
+    }
 
      header .change-theme{
         height: 3rem;
@@ -1194,7 +1344,7 @@ footer .logo{
     #formTarefa{
         width: 24rem ;
     }
-
+    
     .createdTasks{
         display: grid;
         grid-template-columns: repeat(1, 1fr);
@@ -1428,8 +1578,8 @@ footer .logo{
       .question .resposta{
        font-size: 0.8rem;
     }
-
-
+    
+    
 }
 
 
@@ -1493,41 +1643,3 @@ footer .logo{
     }
 }
 
-@media (min-width: 693px) {
-    body > header .logo h1 {
-        font-size: 1.75rem;
-    }
-
-    .tarefaName h2 {
-        font-size: 2.25rem;
-    }
-
-    main > section {
-        margin-bottom: 3rem;
-    }
-
-    .cards {
-        margin: 1.25rem 0 0;
-    }
-
-    .notes .addTask {
-        margin-bottom: 1.25rem;
-    }
-
-    .notes .btnTask {
-        padding: 0.5rem 1rem;
-    }
-
-    .createdTasks {
-        gap: 1.5rem;
-        margin-bottom: 3rem;
-    }
-
-    .createdTasks:not(:has(> article)) {
-        margin-bottom: 0;
-    }
-
-    .agendaTarefas, .tasks .rascunhos, .inteligenciaArtificial {
-        margin-top: 1.25rem;
-    }
-}
