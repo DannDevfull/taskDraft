@@ -5,6 +5,7 @@
 :root{
     --font-corm: "Cormorant Garamond", serif;
     --font-man:  "Manrope", sans-serif;
+    --color-Calendar: #b38add;
 }
 
 /* O formulário sobreposto tem sua própria paleta nos dois temas. */
@@ -25,7 +26,7 @@
     --high-gradiente: #6150FE;
     --color-placeHolder: #ffffff81;
     --color-chat-Ia: #bbb5b5;
-    color: var(--text-color);
+    --color: var(--text-color);
 }
 
 *{
@@ -567,6 +568,121 @@ section{
     }
 
 }
+
+
+#agenda-tarefa .agendaTarefas .container{
+    position: relative;
+    width: 1200px;
+    min-height: 850px;
+    margin: 0 auto;
+    padding: 5px;
+    color: #fff;
+    display: flex;
+    border-radius: 10px;
+    background-color: #373c4f; 
+}
+
+#agenda-tarefa .agendaTarefas .container .left{
+    width: 60%;
+    padding: 20px;
+}
+
+#agenda-tarefa .agendaTarefas .calendar1{
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    color: #878895;
+    border-radius: 5px;
+    background-color: #fff;
+
+    &.calendar1::before,
+    .calendar1::after{
+       content:"";
+       position:relative;
+       top: 50%;
+       left: 100%;
+       width: 12px;
+       height: 97%;
+       border-radius: 0 5px 5px 0;
+       background-color: #d3d5d6d7;
+       transform: translateY(-50%);
+    }
+}
+
+#agenda-tarefa .agendaTarefas .calendar1::before{
+   height: 94%;
+   left: calc(100% + 12px);
+   background-color: rgb(153, 153 , 153);
+}
+
+#agenda-tarefa .agendaTarefas .calendar1 .month{
+    width: 100%;
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content:space-between;
+    padding: 0 50px;
+    font-size: 1.2rem;
+    text-transform: capitalize;
+}
+
+#agenda-tarefa .agendaTarefas .calendar1 .month .prev,
+#agenda-tarefa .agendaTarefas .calendar1 .month .next{
+    cursor: pointer;
+}
+
+#agenda-tarefa .agendaTarefas .calendar1 .month .prev:hover,
+#agenda-tarefa .agendaTarefas .calendar1 .month .next:hover{
+    color: var(--color-Calendar);
+}
+
+#agenda-tarefa .agendaTarefas .calendar1  .diasDaSemana{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+   width: 100%;
+   height: 100px;
+   padding: 0 20px;
+   font-size: 1rem;
+   font-weight: 500;
+   text-transform: capitalize;
+}
+#agenda-tarefa .agendaTarefas .calendar1  .diasDaSemana div{
+    width: 14.28%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#agenda-tarefa .agendaTarefas .calendar1 .dias{
+   width: 100%;
+   display: flex;
+   flex-wrap: wrap;
+   justify-content: space-between;
+   padding: 0 20px;
+   font-size: 1rem;
+   font-weight: 500;
+   margin-bottom: 20px;
+}
+
+#agenda-tarefa .agendaTarefas .calendar1 .dias .day{
+   width: 14.28%;
+   height: 90px;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   cursor: pointer;
+   color: var(--color-Calendar);
+   border: 1px solid #f5f5f5;
+}
+
+
+
 
 
 #agenda-tarefa {

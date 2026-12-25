@@ -1,260 +1,36 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-br">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>TesteNotificações</title>
+        <title>Teste de Web Push — Taskord</title>
     </head>
     <body>
-       <label for="hora">Avisar a partir das:</label>
-       <input
-        id="hora" 
-        type="time"
-        value="09:00"
-        required
-       >
-       <button type="button" id="testar">
-            Salvar e ativar
-       </button>
-       <button type="button" id="desativar">
-            Desativar
-       </button>
-
-       <p id="resultado" role="status"></p>
-
-
-        <script src="/src/avisos.js"></script>
-
-        <script>
-            const campoHora = document.querySelector("#hora");
-            const botao = document.querySelector("#testar");
-            const desligar = document.querySelector("#desativar");
-            const resultado = document.querySelector("#resultado");
-
-            const chaveHora = "Taskord:horaAvisos";
-            const temSuporte = window.isSecureContext &&
-                ("Notification" in window) &&
-                ("serviceWorker" in navigator);
-
-            let registro;
-            let verificando = false;
-
-            
-            async function ativarAvisos(){
-                if(!temSuporte){
-                    resultado.textContent = "Confira o navegador e use HTTPS ou localhost.";
-                    return;
-                }
-
-                // O método aqui presente aplica as regras de validação do HTML
-                if(!campoHora.reportValidity()) return;
-                const hora = campoHora.value;
-
-
-                // O try delimita as operações que podem falhar
-                try{
-                    let permissao = Notification.permission;
-                    if(permissao === "default"){
-                        permissao = await Notification.requestPermission();
-                    }
-
-                    if(permissao !== "granted"){
-                        resultado.textContent = "Sem autorização para notificar.";
-                        return;
-                    }
-
-                    // Salvando o horário escolhido com o identificador guardado em chaveHora
-                    localStorage.setItem(chaveHora, hora);
-
-                    await verificarAvisos();
-                }catch (erro){
-                    resultado.textContent = "Falha ao ativar. " + erro.message;
-                }
-            }
-
-            function desativarAvisos(){
-                localStorage.removeItem(chaveHora); // O método removeItem() remove o item associado a chave usada
-                resultado.textContent = "Lembretes desativados";
-            }
-
-
-            // impedindo notificações repetidas
-            // Função responsável por determinar se determinado aviso pode ser enviado
-            async function enviarSeNovo(aviso){
-                const chave = "Taskord:enviado:"
-                    + aviso.tarefaId + ":"
-                    + aviso.subtarefaId;
-
-                const versao = aviso.data + "|" + aviso.motivo;
-
-                if(localStorage.getItem(chave) === versao){
-                    return false;
-                }
-
-                await registro.showNotification("Taskord", {
-                    body: aviso.nome + " . "
-                        + aviso.texto + " . "
-                        + aviso.motivo,
-
-                        tag: chave
-                });
-
-                localStorage.setItem(chave, versao);
-
-                return true;
-            }
-
-
-
-
-            // O que vai acontecer em cada verificação
-            async function verificarAvisos(){
-                if(!temSuporte || verificando) return;
-                verificando = true;
-
-                try{
-                    const hora = localStorage.getItem(chaveHora);
-                    if(!hora) return;
-
-                    if(Notification.permission !== "granted"){
-                        resultado.textContent = "Confira o permissão das notificações";
-                        return;
-                    }   
-
-                    const agora = new Date();
-                    const horaAtual = agora.toTimeString().slice(0, 5);
-
-                    if(horaAtual < hora){
-                        resultado.textContent = "Aguardando o horário de " + hora + ".";
-                        return;
-                    }
-
-                    if(!registro){
-                        await navigator.serviceWorker.register("./sw.js");
-                        registro = await navigator.serviceWorker.ready;
-                    }
-
-                    const texto = localStorage.getItem("ListaTarefas");
-                    const tarefas = JSON.parse(texto ?? "[]");
-                    const avisos = criarAvisos(tarefas, agora);
-                    let novos = 0;
-
-                    for(const aviso of avisos){
-                        if(localStorage.getItem(chaveHora) !== hora) return;
-                        const enviado = await enviarSeNovo(aviso);
-                        if(enviado) novos++;
-                    }
-
-                    if(localStorage.getItem(chaveHora) !== hora) return;
-                    resultado.textContent = 
-                        "Avisos de prazo: " + avisos.length
-                        + " | Novos pedidos: " + novos;
-                        
-                } catch(erro){
-                    resultado.textContent = "Falha na verificação. " + erro.message;
-                }finally{
-                    verificando = false;
-                }
-            }
-
-
-
-            // Async declara uma função assíncrona que sempre retorna uma Promise e permite utilizar a palavra await
-            async function testarAviso(){
-                // A propriedade do objeto window retorna um valor Booleano que indica se estamos em um contexto seguro pelo navegador
-                // Aqui encerra a operação se ela estiver em um contexto inseguro
-                if(!window.isSecureContext){
-                    resultado.textContent = "Use HTTPS ou Localhost";
-                    return;
-                }
-
-                if(!("Notification" in window) || !("serviceWorker" in navigator)){
-                    resultado.textContent = "Recurso indisponível neste navegador";
-                    return;
-                }
-
-                try{
-                    // O try Delimita um conjunto de intruções
-
-
-                    const textoSalvo = localStorage.getItem("ListaTarefas");
-                    const tarefas = JSON.parse(textoSalvo ?? "[]");
-                    const avisos = criarAvisos(tarefas);
-
-                    console.table(avisos);
-
-                    if(avisos.length === 0){
-                        resultado.textContent = "Nunhum prazo urgente.";
-                        return;
-                    }
-
-
-
-
-                    // Notification é uma interface disponibilizada pelo navegador
-                    // permission é um propriedade padrão dessa interface e o seu valor é definido pelo navegador
-                    let permissao = Notification.permission;
-
-                    // "default" O usuário não concedeu nem recusou a autorização
-                    if(permissao === "default"){
-
-                        // Esse é o método (requestPermission()) necessário por solicitar a permissão para o usuário
-                        // O await aguarda a resolução dessa Promisse antes de execução das próximas instruções
-                        permissao = await Notification.requestPermission();
-                    }
-
-                    // "granted" O usuário autorizou as notificações
-                    if(permissao !== "granted"){
-                        resultado.textContent = "Sem autorização para notificar";
-                        return;
-                    }
-
-
-
-                    // Exibindo a notificação
-
-                    // - navigator disponibiliza recursos do navegador.
-                    // - serviceWorker permite acessar o gerenciamento dos Service Workers.
-                    // - register() solicita o registro do arquivo informado.
-                    await navigator.serviceWorker.register("./sw.js");
-
-                    const registro = await navigator.serviceWorker.ready;
-
-                    for( const aviso of avisos){
-                        await registro.showNotification("Taskord", {
-                            body: aviso.nome + " . " + aviso.texto + " . " + aviso.motivo,
-                            tag: "Taskord" + aviso.tarefaId + "-" + aviso.subtarefaId
-                        });
-                    }
-
-                    resultado.textContent = "Pedidos de exibição aceitos: " + avisos.length;
-
-                    // O catch consegue capturar um erro da Promise, inclusive a rejeitada
-                } catch(erro){
-                    resultado.textContent = "Falha ao notificar." + erro.message;
-                }
-            }
-
-            botao.addEventListener("click", ativarAvisos);
-            desligar.addEventListener("click", desativarAvisos);
-
-            campoHora.value = localStorage.getItem(chaveHora) ?? "09:00";
-
-            // O evento pageShow executa uma primeira checagem ao carregar uma página
-            window.addEventListener("pageshow", verificarAvisos);
-            setInterval(verificarAvisos, 60 * 1000);
-
-            // O evento ocorre quando o visualização da págin muda.
-            //  Se o usuário estiver em uma página visível chamamos a função
-            document.addEventListener("visibilitychange", () =>{
-                if(!document.hidden) verificarAvisos();
-            });
-
-            // O evento permite perceber as alterações feitas em outra aba da mesma origem
-            window.addEventListener("storage", (evento) =>{
-                if(evento.key === "ListaTarefas") verificarAvisos();
-            })
-
-        </script>
+        <main>
+            <h1>Inscrição de notificações do Taskord</h1>
+
+            <p>
+                Esta página testa a inscrição do navegador e a entrega de um
+                push pelo servidor local.
+            </p>
+
+            <button type="button" id="ativar">
+                Ativar notificações neste navegador
+            </button>
+
+            <button type="button" id="enviar-teste" disabled>
+                Enviar push de teste
+            </button>
+
+            <button type="button" id="desativar" disabled>
+                Desativar neste navegador
+            </button>
+
+            <p id="resultado" role="status" aria-live="polite">
+                Preparando a página…
+            </p>
+        </main>
+
+        <script src="./push.js" defer></script>
     </body>
 </html>

@@ -63,7 +63,7 @@ function atualizarCentral(){
 
         link.href = "tarefas.html?id=" 
         //  O encode... Prepara um valor para ser usado dentro de uma URL
-            + encodeURIComponent(aviso.tarefasId);
+            + encodeURIComponent(aviso.tarefasId)
             + "#subtarefa-"
             + encodeURIComponent(aviso.subtarefaId);
         
