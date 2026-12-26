@@ -5,7 +5,7 @@
 :root{
     --font-corm: "Cormorant Garamond", serif;
     --font-man:  "Manrope", sans-serif;
-    --color-Calendar: #b38add;
+    --color-Calendar: #916cb6;
 }
 
 /* O formulário sobreposto tem sua própria paleta nos dois temas. */
@@ -16,7 +16,8 @@
     --high-gradiente: #4E40FD;
     --color-placeHolder: #00000081;
     --color-chat-Ia: #324766fd;
-    color: var(--text-color);
+    --color: var(--text-color);
+    --color-input: #6150FE;
 }
 
 .light-theme #overlay {
@@ -27,6 +28,7 @@
     --color-placeHolder: #ffffff81;
     --color-chat-Ia: #bbb5b5;
     --color: var(--text-color);
+    --color-input: #8e82fd;
 }
 
 *{
@@ -378,14 +380,14 @@ section{
         text-align: center;
         padding: 1rem;
         border-radius: 0.8rem;
-        background-color: var(--color-chat-Ia);
+        background-color: var(--color-input);
         color: var(--text-color);
         margin-bottom: 2rem;
         cursor: pointer;
     }
     & input::placeholder{
         color: var(--color-placeHolder);
-        font-weight: 700;
+        font-weight: 800;
         font-size: 1rem;
     }
 
@@ -400,14 +402,14 @@ section{
         height: auto;
         padding: 1rem;
         border-radius: 0.8rem;
-        background-color: var(--color-chat-Ia);
+        background-color: var(--color-input);
         color: var(--text-color);
         margin-bottom:2rem;
         cursor: pointer;
        
     }
     & ::picker(select){
-        background-color: var(--color-chat-Ia);
+        background-color: var(--color-input);
         color: var(--text-color);
         border: none;
         margin-top: 6px;
@@ -415,7 +417,7 @@ section{
         border: 1px solid gray;
         padding: 1rem;
         font-size: 0.9rem;
-        font-weight: 100;
+        font-weight: 600;
         cursor: pointer;
         transition: 0.3s ease;
     }
@@ -572,18 +574,21 @@ section{
 
 #agenda-tarefa .agendaTarefas .container{
     position: relative;
-    width: 1200px;
-    min-height: 850px;
-    margin: 0 auto;
+    width: 100%;
+    max-width: 750px;
+    min-width: 0;
+    min-height: auto;
+    flex: 1.4;
+    margin: 0;
     padding: 5px;
     color: #fff;
     display: flex;
     border-radius: 10px;
-    background-color: #373c4f; 
+    background-color: var(--Bg-color); 
 }
 
 #agenda-tarefa .agendaTarefas .container .left{
-    width: 60%;
+    width: 100%;
     padding: 20px;
 }
 
@@ -597,7 +602,7 @@ section{
     justify-content: space-between;
     color: #878895;
     border-radius: 5px;
-    background-color: #fff;
+    background-color: var(--bg-calendar);
 
     &.calendar1::before,
     .calendar1::after{
@@ -608,15 +613,16 @@ section{
        width: 12px;
        height: 97%;
        border-radius: 0 5px 5px 0;
-       background-color: #d3d5d6d7;
+       background-color: var(--bg-second-calendar);
        transform: translateY(-50%);
     }
+
 }
 
 #agenda-tarefa .agendaTarefas .calendar1::before{
    height: 94%;
    left: calc(100% + 12px);
-   background-color: rgb(153, 153 , 153);
+   background-color: rgb(151, 151, 151);
 }
 
 #agenda-tarefa .agendaTarefas .calendar1 .month{
@@ -644,12 +650,12 @@ section{
     display: flex;
     align-items: center;
     justify-content: space-between;
-   width: 100%;
-   height: 100px;
-   padding: 0 20px;
-   font-size: 1rem;
-   font-weight: 500;
-   text-transform: capitalize;
+    width: 100%;
+    height: 100px;
+    padding: 0 20px;
+    font-size: 1rem;
+    font-weight: 500;
+    text-transform: capitalize;
 }
 #agenda-tarefa .agendaTarefas .calendar1  .diasDaSemana div{
     width: 14.28%;
@@ -678,8 +684,119 @@ section{
    justify-content: center;
    cursor: pointer;
    color: var(--color-Calendar);
-   border: 1px solid #f5f5f5;
+   border: 1px solid var(border-calendar);
 }
+
+#agenda-tarefa .calendar1 .dias .day:not(.prev-date, .next-date):hover{
+    color: #ffffff;
+    background-color: var(--color-Calendar);
+}
+
+#agenda-tarefa .agendaTarefas .calendar1 .dias .prev-date,
+#agenda-tarefa .agendaTarefas .calendar1 .dias .next-date{
+    color: #b3b3b3;
+}
+
+#agenda-tarefa .agendaTarefas .calendar1 .dias .active{
+    position: relative;
+    font-size: 2rem;
+    color: #fff;
+    background-color: var(--color-Calendar);
+}
+
+#agenda-tarefa .agendaTarefas .calendar1 .dias .active::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    box-shadow: 0 0 10px 2px var(--color-Calendar);
+   
+}
+
+#agenda-tarefa .agendaTarefas .calendar1 .dias .today{
+    font-size: 2rem;
+}
+
+#agenda-tarefa .agendaTarefas .calendar1 .dias .event{
+    position: relative;
+}
+
+#agenda-tarefa .agendaTarefas .calendar1 .dias .event::after{
+    content: "";
+    position: absolute;
+    bottom: 10%;
+    left: 50%;
+    width: 75%;
+    height: 6px;
+    border-radius: 30px;
+    transform: translateX(-50%);
+    background-color: var(--color-Calendar);
+}
+
+#agenda-tarefa .agendaTarefas .calendar1 .dias .event:hover::after{
+    background-color: #fff;
+}
+
+#agenda-tarefa .agendaTarefas .calendar1 .dias .active.event::after{
+    background-color: #fff;
+    bottom: 20%;
+}
+
+#agenda-tarefa .agendaTarefas .calendar1 .dias .active.event{
+    padding-bottom: 10px;
+}
+
+#agenda-tarefa .agendaTarefas .calendar1 .goto-today{
+    width: 100%;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    padding: 0 20px;
+    margin-bottom: 20px;
+    color: var(--color-Calendar);
+}
+
+#agenda-tarefa .agendaTarefas .calendar1 .goto-today .goto{
+    display: flex;
+    align-items: center;
+    border-radius: 5px;
+    overflow: hidden;
+    border: 1px solid var(--color-Calendar);
+}
+
+#agenda-tarefa .agendaTarefas .calendar1 .goto-today .goto input{
+    width: 100%;
+    height: 30px;
+    outline: none;
+    border: none;
+    border-radius: 5px;
+    padding: 0 20px;
+    color: var(--color-Calendar);
+}
+
+#agenda-tarefa .agendaTarefas .calendar1 .goto-today button{
+    padding: 5px 10px;
+    border: 1px solid var(--color-Calendar);
+    border-radius: 5px;
+    background-color: transparent;
+    cursor: pointer;
+    color: var(--color-Calendar);
+}
+#agenda-tarefa .agendaTarefas .calendar1 .goto-today button:hover{
+    color: #fff;
+    background-color: var(--color-Calendar);
+}
+
+#agenda-tarefa .agendaTarefas .calendar1 .goto button{
+    border: none;
+    border-left: 1px solid var(--color-Calendar);
+    border-radius: 0;
+}
+
 
 
 
@@ -693,40 +810,6 @@ section{
         text-align: center;
         font-family:var(--font-corm);
     }
-}
-
-/* Cada quadrado vira a referência de posição para o seu próprio botão. */
-#agenda-tarefa .fc-daygrid-day {
-    position: relative;
-}
-
-/* Reserva altura para o número, a bolinha e o toque do dedo. */
-#agenda-tarefa .fc-daygrid-day-frame{
-    min-height: 3rem;
-}
-
-/* Centraliza o número do dia. */
-#agenda-tarefa .fc-daygrid-day-top {
-    justify-content: center;
-}
-
-#agenda-tarefa .marcar-dia{
-    position: absolute;
-    inset: 0;                   /* Encosta nas quatro bordas do quadrado. */
-    width: 100%;
-    height: 100%;               /* Toda a área aceita o toque. */
-    z-index: 5;                 /* O botão recebe o clique até sobre o número. */
-    background: transparent;    /* O número continua visível por baixo. */
-    cursor: pointer;
-    display: grid;
-    place-items: end center;    /* Posiciona a bolinha embaixo e no centro. */
-    padding-bottom: 0.25rem;    /* Afasta a bolinha da borda. */
-}
-
-/* Só um botão marcado recebe a bolinha, na cor de destaque do seu tema. */
-#agenda-tarefa .marcar-dia[aria-pressed="true"]::after {
-    content: "●";
-    color: var(--high);
 }
 
 /* Seu CSS geral remove o contorno. Aqui ele volta para o uso por teclado. */
@@ -744,21 +827,17 @@ section{
     margin: auto;
     gap: 2rem;
     margin-top: 1.6rem;
-    
-    & .calendar{
-        display: flex;
-        text-align: center;
-        width: 31.6%;
-    }
-
 
     & .status{
         display: flex;
         flex-direction: column;
         justify-content: center;
         align-items: center;
+        width: 100%;
+        min-width: 0;
+        flex: 1;
         height: auto;
-        max-width:60%;
+        max-width: 550px;
         text-align: center;
         border: 1px solid var(--borda);
         background-color: var(--superficie);
@@ -773,15 +852,17 @@ section{
 
         & .lista-prazos{
             display: grid;
-            grid-template-columns:repeat(2, 1fr);
-            column-gap: 2rem;
-            row-gap: 2rem;
+            grid-template-columns: repeat(2, 1fr);
+            width: 100%;
+            gap: 1rem;
             margin-top: 1.4rem;
             
             & .prazo-item {
                 display: flex;
                 flex-direction: column;
                 align-items: start;
+                min-width: 0;
+                overflow-wrap: break-word;
                 border: 1px solid var(--borda);
                 border-radius: 0.8rem;
                 padding: 1rem 0.8rem;
@@ -1226,7 +1307,36 @@ footer .logo{
 
 
     #agenda-tarefa .agendaTarefas{
-        gap: 1rem;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+    }
+
+    #agenda-tarefa .agendaTarefas .container{
+        flex: none;
+        max-width: 700px;
+    }
+
+    #agenda-tarefa .agendaTarefas .container .left{
+        padding: 15px;
+    }
+
+    #agenda-tarefa .agendaTarefas .calendar1 .month{
+        height: 100px;
+        padding: 0 30px;
+    }
+
+    #agenda-tarefa .agendaTarefas .calendar1 .diasDaSemana{
+        height: 65px;
+    }
+
+    #agenda-tarefa .agendaTarefas .calendar1 .dias .day{
+        height: 68px;
+    }
+
+    .agendaTarefas .status{
+        flex: none;
+        max-width: 700px;
     }
 
     .tasks .rascunhos article .buttonClasses{
@@ -1367,6 +1477,50 @@ footer .logo{
         gap: 1rem;
     }
 
+    #agenda-tarefa .agendaTarefas .container .left{
+        padding: 10px;
+    }
+
+    #agenda-tarefa .agendaTarefas .calendar1::before,
+    #agenda-tarefa .agendaTarefas .calendar1::after{
+        display: none;
+    }
+
+    #agenda-tarefa .agendaTarefas .calendar1 .month{
+        height: 80px;
+        padding: 0 20px;
+        font-size: 1.1rem;
+    }
+
+    #agenda-tarefa .agendaTarefas .calendar1 .diasDaSemana{
+        height: 55px;
+        padding: 0 10px;
+        font-size: 0.9rem;
+    }
+
+    #agenda-tarefa .agendaTarefas .calendar1 .dias{
+        padding: 0 10px;
+        margin-bottom: 15px;
+    }
+
+    #agenda-tarefa .agendaTarefas .calendar1 .dias .day{
+        height: 58px;
+    }
+
+    #agenda-tarefa .agendaTarefas .calendar1 .dias .today,
+    #agenda-tarefa .agendaTarefas .calendar1 .dias .active{
+        font-size: 1.4rem;
+    }
+
+    #agenda-tarefa .agendaTarefas .calendar1 .goto-today{
+        padding: 0 10px;
+        margin-bottom: 15px;
+    }
+
+    .agendaTarefas .status{
+        padding: 1.5rem 1rem;
+    }
+
       .anexos ul{
         padding: 1rem;
         margin-top: 1.4rem;
@@ -1471,14 +1625,9 @@ footer .logo{
        grid-template-columns: repeat(1, 1fr);
        justify-items: center;
 
-        & .calendar{
-            display: block;
-            width: 100%;
-            min-width: 0;
-        }
-
         & .status{
             max-width: 100%;
+            padding: 1.2rem 0.8rem;
 
             & .lista-prazos{
                 display: grid;
@@ -1491,12 +1640,61 @@ footer .logo{
       }
     }
 
-    #agenda-tarefa .fc-toolbar-title{
-        font-size: 1.15rem;
+    #agenda-tarefa .agendaTarefas .container .left{
+        padding: 8px;
     }
 
-    #agenda-tarefa .fc-button{
-        padding: 0.3rem 0.55rem;
+    #agenda-tarefa .agendaTarefas .calendar1 .month{
+        height: 65px;
+        padding: 0 15px;
+        font-size: 1rem;
+    }
+
+    #agenda-tarefa .agendaTarefas .calendar1 .diasDaSemana{
+        height: 45px;
+        padding: 0 6px;
+        font-size: 0.8rem;
+    }
+
+    #agenda-tarefa .agendaTarefas .calendar1 .dias{
+        padding: 0 6px;
+        margin-bottom: 10px;
+    }
+
+    #agenda-tarefa .agendaTarefas .calendar1 .dias .day{
+        height: 46px;
+        font-size: 0.9rem;
+    }
+
+    #agenda-tarefa .agendaTarefas .calendar1 .dias .today,
+    #agenda-tarefa .agendaTarefas .calendar1 .dias .active{
+        font-size: 1.2rem;
+    }
+
+    #agenda-tarefa .agendaTarefas .calendar1 .dias .event::after{
+        height: 4px;
+        bottom: 8%;
+    }
+
+    #agenda-tarefa .agendaTarefas .calendar1 .goto-today{
+        height: auto;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        padding: 0 8px;
+    }
+
+    #agenda-tarefa .agendaTarefas .calendar1 .goto-today .goto{
+        flex: 1;
+        min-width: 0;
+    }
+
+    #agenda-tarefa .agendaTarefas .calendar1 .goto-today .goto input{
+        padding: 0 10px;
+        font-size: 0.85rem;
+    }
+
+    #agenda-tarefa .agendaTarefas .calendar1 .goto-today button{
+        white-space: nowrap;
         font-size: 0.85rem;
     }
     
@@ -1560,12 +1758,6 @@ footer .logo{
        grid-template-columns: repeat(1, 1fr);
        justify-items: center;
 
-        & .calendar{
-            display: block;
-            width: 100%;
-            min-width: 0;
-        }
-
         & .status{
             max-width: 100%;
 
@@ -1575,18 +1767,24 @@ footer .logo{
                
                 & .prazo-item{
                     align-items: center;
+                    text-align: center;
                 }
             }
       }
     }
 
-    #agenda-tarefa .fc-toolbar-title{
-        font-size: 1.15rem;
+    #agenda-tarefa .agendaTarefas .calendar1 .diasDaSemana{
+        font-size: 0.75rem;
     }
 
-    #agenda-tarefa .fc-button{
-        padding: 0.3rem 0.55rem;
+    #agenda-tarefa .agendaTarefas .calendar1 .dias .day{
+        height: 42px;
         font-size: 0.85rem;
+    }
+
+    #agenda-tarefa .agendaTarefas .calendar1 .dias .today,
+    #agenda-tarefa .agendaTarefas .calendar1 .dias .active{
+        font-size: 1.1rem;
     }
     
     .tasks .heading{
@@ -1636,13 +1834,6 @@ footer .logo{
         grid-template-columns: repeat(1, 1fr);
         justify-items: center;
 
-        & .calendar{
-            display: block;
-            width: 100%;
-            min-width: 0;
-        }
-
-
         & .status{
                 max-width: 100%;
 
@@ -1657,17 +1848,45 @@ footer .logo{
             }
     }
 
-    #agenda-tarefa .fc-toolbar-title{
+    #agenda-tarefa .agendaTarefas .container .left{
+        padding: 6px;
+    }
+
+    #agenda-tarefa .agendaTarefas .calendar1 .month{
+        height: 55px;
+        padding: 0 10px;
+        font-size: 0.95rem;
+    }
+
+    #agenda-tarefa .agendaTarefas .calendar1 .diasDaSemana{
+        height: 38px;
+        padding: 0 4px;
+        font-size: 0.7rem;
+    }
+
+    #agenda-tarefa .agendaTarefas .calendar1 .dias{
+        padding: 0 4px;
+    }
+
+    #agenda-tarefa .agendaTarefas .calendar1 .dias .day{
+        height: 36px;
+        font-size: 0.8rem;
+    }
+
+    #agenda-tarefa .agendaTarefas .calendar1 .dias .today,
+    #agenda-tarefa .agendaTarefas .calendar1 .dias .active{
         font-size: 1rem;
     }
 
-    #agenda-tarefa .fc-daygrid-day-frame{
-        min-height: 2.5rem;
+    #agenda-tarefa .agendaTarefas .calendar1 .goto-today{
+        flex-direction: column;
+        align-items: stretch;
+        padding: 0 6px;
     }
 
-    #agenda-tarefa .fc-col-header-cell-cushion,
-    #agenda-tarefa .fc-daygrid-day-number{
-        font-size: 0.8rem;
+    #agenda-tarefa .agendaTarefas .calendar1 .goto-today .goto,
+    #agenda-tarefa .agendaTarefas .calendar1 .goto-today .today-btn{
+        width: 100%;
     }
 
     .tasks .heading{

@@ -7,9 +7,6 @@
         <link rel="shortcut icon" href="img/favicon-barras.svg" type="image/x-icon">
         <link rel="stylesheet" href="css/tarefas.css">
 
-        <!-- Importando o calendário via CDN -->
-        <script src="vendor/fullcalendar/index.global.min.js"></script>
-        <script src="vendor/fullcalendar/pt-br.global.min.js"></script>
         <title>Página de Tarefas</title>
     </head>
     <body class="dark-theme">
@@ -133,7 +130,7 @@
                                     <div class="month">
                                         <i class="fa fa-angle-left prev"></i>
                                         <div class="date">
-                                            Dezembro 2026
+                                            <!-- Mês colocado pelo Js -->
                                         </div>
                                         <i class="fa fa-angle-right next"></i>
                                     </div>
@@ -149,40 +146,15 @@
                                     </div>
 
                                     <div class="dias">
-                                        <div class="day prev-date">30</div>
-                                        <div class="day prev-date">31</div>
-                                      <div class="day">1</div>
-                                      <div class="day">2</div>
-                                      <div class="day">3</div>
-                                      <div class="day">4</div>
-                                      <div class="day">5</div>
-                                      <div class="day">6</div>
-                                      <div class="day">7</div>
-                                      <div class="day">9</div>
-                                      <div class="day">10</div>
-                                      <div class="day">11</div>
-                                      <div class="day">12</div>
-                                      <div class="day">13</div>
-                                      <div class="day">14</div>
-                                      <div class="day">15</div>
-                                      <div class="day">16</div>
-                                      <div class="day">17</div>
-                                      <div class="day">18</div>
-                                      <div class="day">19</div>
-                                      <div class="day">20</div>
-                                      <div class="day">21</div>
-                                      <div class="day">22</div>
-                                      <div class="day">23</div>
-                                      <div class="day">24</div>
-                                      <div class="day">25</div>
-                                      <div class="day">26</div>
-                                      <div class="day">27</div>
-                                      <div class="day">28</div>
-                                      <div class="day">29</div>
-                                      <div class="day">30</div>
-                                      <div class="day">1</div>
-                                      <div class="day">2</div>
-                                      <div class="day">3</div>
+                                        <!-- Os dias serão colocados aqui pelo Js -->
+                                    </div>
+
+                                    <div class="goto-today">
+                                        <div class="goto">
+                                            <input type="text" placeholder="mm/yyyy" class="date-input">
+                                            <button class="goto-btn">Ir para</button>
+                                        </div>
+                                        <button class="today-btn">Dia atual</button>
                                     </div>
                                </div>
                             </div>
@@ -190,8 +162,6 @@
                         </div>
 
 
-                        <!-- <div class="calendar"></div> -->
-                    
                         <div class="status">
                             <p class="statusDescription">Veja os prazos das tarefas definidos neste campo</p>
                             <div class="lista-prazos">
@@ -270,6 +240,7 @@
         <script src="./src/avisos.js"></script>
         <script defer src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.13.1/mammoth.browser.min.js"></script>
         <script src="src/anexos.js"></script>
+        <script src="src/calendar.js"></script>
         <script src="src/tarefasPage.js"></script>
         <script type="module" src="src/central.js"></script>
     </body>

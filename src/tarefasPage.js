@@ -52,79 +52,7 @@ if (comparandoTarefas){
 }
 
 
-// Aplicando o calendário no projeto
-if(comparandoTarefas) {
-    // 
-    const agenda = document.querySelector("#agenda-tarefa");
-    const grade = agenda.querySelector(".calendar");
-
-    // O Id faz com que suas próprias tarefas tenha sua marcações
-    const prefixo = "Taskord:dia" + comparandoTarefas.id + ":";
-
-
-    // Mostra a seção antes de a biblioteca calcular o tamanho da grade
-    agenda.hidden = false;
-
-    const calendario = new FullCalendar.Calendar(grade, {
-        initialView: "dayGridMonth", // Abre mostrando o mês
-        locale: "pt-br",             // Usa os nomes em português
-        height: "auto",              // Ajusta a altura do conteúdo
-        fixedWeekCount: false,       // Mostra as semanas necessárias
-        headerToolbar: {
-            left: "prev",
-            center: "title",
-            right: "next",
-        },
-        dayCellDidMount(info){
-            // Lê o atributo data-date do quadrado. Ex.: "2026-12-08"
-            const dia = info.el.dataset.date;
-            if(!dia) {
-                return;
-            }
-            // Junta a terefa e a data para identificar uma única marcação
-            const chave = prefixo + dia;
-
-            // Este botão transparente vai ocupar o quadrado inteiro do dia.
-            const botao = document.createElement("button");
-            botao.type = "button";
-            botao.className = "marcar-dia";
-
-            // Dá ao botão um nome completo para quem usa leitor de tela
-
-            botao.setAttribute(
-                "aria-label",
-                info.date.toLocaleDateString("pt-br", {dateStyle: "full"})
-            );
-
-            function mostrarMarca(){
-                // A comparação resulta em true ou false
-                const marcado = localStorage.getItem(chave) === "1";
-                botao.setAttribute("aria-pressed", String(marcado));
-            }
-
-
-            // Esta função roda quando a pessoa toca ou clica no dia
-            botao.addEventListener("click", () =>{
-                if(localStorage.getItem(chave) === "1"){
-                    localStorage.removeItem(chave);
-                }else{
-                    localStorage.setItem(chave, "1");
-                }
-                mostrarMarca();
-                // Recalcula o painel de prazos na hora sempre que um dia for marcado ou desmarcado
-                atualizarAgendaStatus();
-            });
-
-            // recupera a aparência certa quando o mês abre
-            mostrarMarca();
-
-            // Coloca o botão dentro do quadrado correpondente
-            info.el.append(botao);
-        }
-    });
-
-    calendario.render();
-}
+// O antigo calendário (FullCalendar) foi removido; o novo calendário é controlado por calendar.js.
 
 // Colocando uma IA no projeto
 const formIA = document.querySelector("#form-ia");
@@ -241,6 +169,10 @@ enviarForm.addEventListener("click",(evento) =>{
         RenderizarSubTarefa(subtarefas);
         formTask.reset();
         atualizarStatusCards();
+        // Se o usuário escolheu uma data de término, leva o calendário para o mês dessa data
+        if(dataTarefas && typeof irParaDataCalendario === "function"){
+            irParaDataCalendario(dataTarefas);
+        }
         atualizarAgendaStatus();
         salvarLista();
     }
@@ -274,7 +206,7 @@ function formatarDataCurta(dataObj){
     });
 }
 
-// 3. Lê todas as datas marcadas no FullCalendar para esta tarefa específica no localStorage
+// 3. Lê todas as datas marcadas no calendário para esta tarefa específica no localStorage
 function obterDatasMarcadasCalendario(){
     if(!comparandoTarefas){
         return [];
@@ -391,6 +323,11 @@ function atualizarAgendaStatus(){
 
         prazoLista.appendChild(itemPrazo);
     });
+
+    // Atualiza o novo calendário (calendar.js) com as subtarefas atuais
+    if(typeof atualizarCalendario === "function"){
+        atualizarCalendario(subtarefas);
+    }
 }
 
 

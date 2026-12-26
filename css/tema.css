@@ -1,5 +1,8 @@
 .dark-theme {
     --Bg-color: #141414;
+    --bg-calendar: #252525;
+    --bg-second-calendar: #1f1f1f;
+    --border-calendar:#888888;
     --superficie: #252525;
     --text-color: #F4F1EB;
     --texto-secundario: #B9C4D2;
@@ -9,6 +12,9 @@
 
 .light-theme {
     --Bg-color: #F8F8F8;
+    --bg-calendar: #fff;
+    --bg-second-calendar: #d3d5d6d7;
+    --border-calendar:#fff;
     --superficie: #c9c9c9;
     --text-color: #0F0F0F;
     --texto-secundario: #59616A;
