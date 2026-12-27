@@ -933,6 +933,8 @@ section{
     & .rascunhos{
         display: flex;
         flex-direction: row;
+        align-items: start;
+        row-gap: 6rem;
         flex-wrap: wrap;
         width: 100%;
         margin-top: 2rem;
@@ -1269,7 +1271,7 @@ footer .logo{
     .tasks .rascunhos article .buttonClasses{
         width: 75%;
     }
-    
+
     .anexos li {
         display: flex;
         flex-direction: column;
