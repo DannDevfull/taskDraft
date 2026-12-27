@@ -54,79 +54,6 @@ if (comparandoTarefas){
 
 // O antigo calendário (FullCalendar) foi removido; o novo calendário é controlado por calendar.js.
 
-// Colocando uma IA no projeto
-const formIA = document.querySelector("#form-ia");
-const campo = document.querySelector("#prompt");
-const saida = document.querySelector(".resposta");
-const enviar = formIA.querySelector('button[type="submit"]');
-
-formIA.addEventListener("submit", async (evento) =>{
-    evento.preventDefault();
-    
-    if(enviar.disabled){
-        return;
-    }
-
-    // Recebe o valor de texto sem espaços vazios
-    const pergunta = campo.value.trim();
-
-    if(pergunta.length < 10){
-        saida.textContent = "Escreva pelo menos 10 caracteres.";
-        return;
-    }
-
-    if(!comparandoTarefas || !window.puter?.ai?.chat){
-        saida.textContent = "Confira se a tarefa abriu e/ou se a Inteligência Artificial carregou.";
-        return;
-    }
-
-    enviar.disabled = true;
-    saida.textContent = "Pensando...";
-
-    try{
-        const resultado = await window.puter.ai.chat([
-            {
-                role:"system",
-                content: "Você é o assistente do Taskord. Responda em português de forma objetiva; não ofereça perguntas no final de cada explicação, pois no contexto dessa aplicação você não guarda as perguntas e resposta em sua memória. Portanto, seja objetivo, claro e preciso em suas soluções"
-                    + "com passos concretos para a tarefa. Os dias marcados são "
-                    + "datas escolhidas pelo usuário. Só considere uma data como "
-                    + "prazo se ele disser isso. Se faltar informação para "
-                    + "definir prioridade, peça o dado necessário."
-                    + "Ajude-o com todas as dúvidas em relação as tarefas do usuário"
-                    +"Evite caracteres como o *, prefira, no entanto, colocar a palavra importante em negrito"
-            },
-            {
-                role:"user",
-                content: pergunta,
-            }
-        ], {
-             model: "gpt-6-luna",
-             provider: "openai",
-        });
-
-        const texto = resultado?.message?.content;
-
-        if(typeof texto !== "string" || !texto.trim()){
-            throw new Error("Resposta sem texto.");
-        }
-        saida.textContent = texto;
-        
-
-    } catch(erro){
-        console.error("Falha ao consulta ao Puter", erro);
-        saida.textContent = "A consulta falhou. Confira a conexão e o acesso ao Puter e tente novamente.";
-
-    } finally{
-        enviar.disabled = false;
-    }
-
-    // Resetando o valor digitado no campo ao submeter a resposta 
-    campo.value = "";
-})
-
-
-
-
 
 
 // Possibilitando a criação de "Subtarefas"
@@ -137,22 +64,47 @@ const enviarForm =document.querySelector(".btn-form");
 
 
 // O que acontece ao clicar em adicionar mais tarefas
+const avisoForm = document.createElement("p");
+avisoForm.className = "aviso-inline";
+avisoForm.setAttribute("role", "status");
+avisoForm.hidden = true;
+formTask.appendChild(avisoForm);
+
+function mostrarAvisoForm(mensagem){
+    avisoForm.textContent = mensagem;
+    avisoForm.hidden = !mensagem;
+}
+
+const campoSubtarefa = document.querySelector("#subtarefa");
+campoSubtarefa.addEventListener("input", () => {
+    mostrarAvisoForm("");
+});
+
+function fecharModalTarefa(){
+    overlay.classList.add("oculto");
+    mostrarAvisoForm("");
+    addtarefas.focus();
+}
+
 addtarefas.addEventListener("click", () =>{
     overlay.classList.remove("oculto");
+    campoSubtarefa.focus();
 })
 
 
 // O que acontece ao clicar quando se cria a nova tarefa
 // O objeto será salvo no LocalStorage
 enviarForm.addEventListener("click",(evento) =>{
-    const textoSubTarefa = document.querySelector("#subtarefa").value.trim();
+    const textoSubTarefa = campoSubtarefa.value.trim();
     const prioridade = document.querySelector("#taskPrioridade").value;
     const dataTarefas = document.querySelector("#dateTask").value;
 
     if(textoSubTarefa == ""){
-        alert("O campo está vazio. Preencha-o e tente novamente");
+        evento.preventDefault();
+        mostrarAvisoForm("O campo está vazio. Preencha-o e tente novamente.");
     }else{
         evento.preventDefault();
+        mostrarAvisoForm("");
         const subtarefas = {
             id: Date.now(),
             texto: textoSubTarefa,
@@ -169,6 +121,7 @@ enviarForm.addEventListener("click",(evento) =>{
         RenderizarSubTarefa(subtarefas);
         formTask.reset();
         atualizarStatusCards();
+        atualizarEstadoVazioSubtarefas();
         // Se o usuário escolheu uma data de término, leva o calendário para o mês dessa data
         if(dataTarefas && typeof irParaDataCalendario === "function"){
             irParaDataCalendario(dataTarefas);
@@ -182,9 +135,15 @@ enviarForm.addEventListener("click",(evento) =>{
 // Permitindo fechar o formulário ao clicar fora dele
 overlay.addEventListener("click", (evento) =>{
     if(evento.target === overlay){
-        overlay.classList.add("oculto");
-        addtarefas.focus();
+        fecharModalTarefa();
         salvarLista();
+    }
+})
+
+// Permitindo fechar o formulário pressionando a tecla Esc
+document.addEventListener("keydown", (evento) => {
+    if(evento.key === "Escape" && !overlay.classList.contains("oculto")){
+        fecharModalTarefa();
     }
 })
 
@@ -283,6 +242,14 @@ function atualizarAgendaStatus(){
     // Quantidade de milissegundos em 1 dia inteiro (1000ms * 60s * 60min * 24h)
     const MS_POR_DIA = 1000 * 60 * 60 * 24;
 
+    // Se não houver tarefas com data definida, exibe mensagem de estado vazio
+    if(tarefasComPrazo.length === 0){
+        const vazioPrazos = document.createElement("p");
+        vazioPrazos.className = "estado-vazio";
+        vazioPrazos.textContent = "Nenhum prazo definido ainda.";
+        prazoLista.appendChild(vazioPrazos);
+    }
+
     tarefasComPrazo.forEach((subtarefa) => {
         const itemPrazo = document.createElement("article");
         itemPrazo.classList.add("prazo-item");
@@ -337,6 +304,41 @@ function atualizarAgendaStatus(){
 
 
 
+// Estados vazios de subtarefas e rascunhos
+const containerSubtarefas = document.querySelector(".createdTasks");
+const estadoVazioSubtarefas = document.createElement("p");
+estadoVazioSubtarefas.className = "estado-vazio";
+estadoVazioSubtarefas.textContent = "Nenhuma subtarefa ainda. Clique em Adicionar tarefas para começar.";
+containerSubtarefas.appendChild(estadoVazioSubtarefas);
+
+function atualizarEstadoVazioSubtarefas(){
+    const quantidade = comparandoTarefas ? comparandoTarefas.subtarefas.length : 0;
+    estadoVazioSubtarefas.hidden = quantidade > 0;
+}
+
+const areaRascunhos = document.querySelector(".rascunhos");
+const estadoVazioRascunhos = document.createElement("p");
+estadoVazioRascunhos.className = "estado-vazio";
+estadoVazioRascunhos.textContent = "Nenhum rascunho ainda. Clique em Criar rascunhos para anotar ideias.";
+areaRascunhos.appendChild(estadoVazioRascunhos);
+
+function atualizarEstadoVazioRascunhos(){
+    const quantidade = comparandoTarefas ? comparandoTarefas.novoRascunho.length : 0;
+    estadoVazioRascunhos.hidden = quantidade > 0;
+}
+
+// Aviso inline para erros de exclusão de rascunhos
+const avisoRascunhos = document.createElement("p");
+avisoRascunhos.className = "aviso-inline";
+avisoRascunhos.setAttribute("role", "status");
+avisoRascunhos.hidden = true;
+areaRascunhos.before(avisoRascunhos);
+
+function mostrarAvisoRascunho(mensagem){
+    avisoRascunhos.textContent = mensagem;
+    avisoRascunhos.hidden = !mensagem;
+}
+
 // Criando as áreas de textos
 const CampoTexto = document.querySelector(".btn-rascunho");
 CampoTexto.addEventListener("click", (button) => {
@@ -346,6 +348,7 @@ CampoTexto.addEventListener("click", (button) => {
     }
     comparandoTarefas.novoRascunho.push(novoRascunho);
     RenderizarRascunhos(novoRascunho);
+    atualizarEstadoVazioRascunhos();
     salvarLista();
 })
 
@@ -401,6 +404,7 @@ function RenderizarSubTarefa(subtarefa){
     status.addEventListener("change", () =>{
         subtarefa.status = status.value;
         atualizarStatusCards();
+        atualizarEstadoVazioSubtarefas();
         atualizarAgendaStatus();
         salvarLista();
     })
@@ -452,6 +456,7 @@ function RenderizarSubTarefa(subtarefa){
             console.log("Indíce -1 encontrado");
         }
         atualizarStatusCards();
+        atualizarEstadoVazioSubtarefas();
         atualizarAgendaStatus();
         salvarLista();
     })
@@ -508,9 +513,32 @@ function RenderizarRascunhos(rascunhos){
         comparandoTarefas.id,
         rascunhos.id
     );
+
+    // Confirmação inline para excluir o rascunho (sem usar confirm() do navegador)
+    const boxConfirmar = document.createElement("div");
+    boxConfirmar.className = "confirmar-exclusao";
+    boxConfirmar.hidden = true;
+
+    const textoConfirmar = document.createElement("p");
+    textoConfirmar.textContent = "Excluir rascunho e seus anexos?";
+
+    const botoesConfirmar = document.createElement("div");
+    const btnSim = document.createElement("button");
+    btnSim.type = "button";
+    btnSim.className = "delete-btn";
+    btnSim.textContent = "Sim";
+
+    const btnNao = document.createElement("button");
+    btnNao.type = "button";
+    btnNao.className = "delete-btn";
+    btnNao.textContent = "Não";
+
+    botoesConfirmar.append(btnSim, btnNao);
+    boxConfirmar.append(textoConfirmar, botoesConfirmar);
     
     container.append(
         buttonDelete,
+        boxConfirmar,
         painel
     )
 
@@ -518,59 +546,68 @@ function RenderizarRascunhos(rascunhos){
 
     areaCreated.appendChild(article);
 
-
-
-    // Excluindo tarefa
-    buttonDelete.addEventListener("click", async () => {
-    if (painel.disabled) return;
-
-    if (!confirm("Excluir este rascunho e seus anexos?")) {
-        return;
-    }
-
-    const lista = comparandoTarefas.novoRascunho;
-
-    const indice = lista.findIndex(item => {
-        return item.id === rascunhos.id;
+    buttonDelete.addEventListener("click", () => {
+        if (painel.disabled) return;
+        buttonDelete.hidden = true;
+        boxConfirmar.hidden = false;
+        btnNao.focus();
     });
 
-    if (indice === -1) return;
+    btnNao.addEventListener("click", () => {
+        boxConfirmar.hidden = true;
+        buttonDelete.hidden = false;
+        buttonDelete.focus();
+    });
 
-    lista.splice(indice, 1);
+    btnSim.addEventListener("click", async () => {
+        if (painel.disabled) return;
 
-    try {
-        salvarLista();
+        const lista = comparandoTarefas.novoRascunho;
 
-    } catch (erro) {
-        lista.splice(indice, 0, rascunhos);
+        const indice = lista.findIndex(item => {
+            return item.id === rascunhos.id;
+        });
 
-        alert("Não foi possível salvar a exclusão.");
+        if (indice === -1) return;
 
-        return;
-    }
+        lista.splice(indice, 1);
 
-    article.remove();
+        try {
+            salvarLista();
+            mostrarAvisoRascunho("");
 
-    try {
-        await limparAnexos(
-            comparandoTarefas.id,
-            rascunhos.id
-        );
+        } catch (erro) {
+            lista.splice(indice, 0, rascunhos);
 
-    } catch (erro) {
-        console.error(erro);
+            mostrarAvisoRascunho("Não foi possível salvar a exclusão.");
 
-        alert(
-            "Rascunho excluído, mas a limpeza dos anexos falhou."
-        );
-    }
-});
+            return;
+        }
+
+        article.remove();
+        atualizarEstadoVazioRascunhos();
+
+        try {
+            await limparAnexos(
+                comparandoTarefas.id,
+                rascunhos.id
+            );
+
+        } catch (erro) {
+            console.error(erro);
+
+            mostrarAvisoRascunho(
+                "Rascunho excluído, mas a limpeza dos anexos falhou."
+            );
+        }
+    });
 
 }
 if(comparandoTarefas){
     comparandoTarefas.novoRascunho.forEach((rascunhos) =>{
         RenderizarRascunhos(rascunhos);
     })
+    atualizarEstadoVazioRascunhos();
 }
 
 
@@ -582,6 +619,7 @@ if(comparandoTarefas){
         RenderizarSubTarefa(tarefa);
     });
     atualizarStatusCards();
+    atualizarEstadoVazioSubtarefas();
     atualizarAgendaStatus();
 }
 

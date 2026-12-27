@@ -61,6 +61,10 @@ function atualizarCentral(){
 
         const link = document.createElement("a");
 
+        if (!lido){
+            item.classList.add("aviso-nao-lido");
+        }
+
         link.href = "tarefas.html?id=" 
         //  O encode... Prepara um valor para ser usado dentro de uma URL
             + encodeURIComponent(aviso.tarefasId)
@@ -68,7 +72,6 @@ function atualizarCentral(){
             + encodeURIComponent(aviso.subtarefaId);
         
         link.textContent =
-            (lido ? "" : "Novo · ") +
             aviso.nome + " - " +
             aviso.texto + " - " +
             aviso.motivo;

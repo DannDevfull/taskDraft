@@ -4,6 +4,33 @@ const textRecebido = document.querySelector('#text');
 const tasksArticle = document.querySelector('.tasks');
 const buttonTheme = document.querySelector('.change-theme');
 
+// Mensagem de aviso inline (substitui os alert() do navegador)
+const avisoTarefas = document.createElement("p");
+avisoTarefas.className = "aviso-inline";
+avisoTarefas.setAttribute("role", "status");
+avisoTarefas.hidden = true;
+form.after(avisoTarefas);
+
+function mostrarAviso(mensagem){
+    avisoTarefas.textContent = mensagem;
+    avisoTarefas.hidden = !mensagem;
+}
+
+textRecebido.addEventListener("input", () => {
+    mostrarAviso("");
+});
+
+// Mensagem de estado vazio quando ainda não há tarefas
+const estadoVazioTarefas = document.createElement("p");
+estadoVazioTarefas.className = "estado-vazio";
+estadoVazioTarefas.textContent = "Nenhuma tarefa ainda. Adicione a primeira acima.";
+tasksArticle.appendChild(estadoVazioTarefas);
+
+function atualizarEstadoVazioTarefas(){
+    const temTarefas = tasksArticle.querySelectorAll(".linha-tarefa").length > 0;
+    estadoVazioTarefas.hidden = temTarefas;
+}
+
 
 // Lendo o conteúdo salvo no LocalStorage
 const dadosSalvos = localStorage.getItem("ListaTarefas");
@@ -106,12 +133,13 @@ function renderizarTarefa(tarefa) {
                 } catch (erro) {
                     listaObjetos.splice(indice, 0, removida);
 
-                    alert("Não foi possível salvar a exclusão.");
+                    mostrarAviso("Não foi possível salvar a exclusão.");
 
                     return;
                 }
 
                 linha.remove();
+                atualizarEstadoVazioTarefas();
 
                 try {
                     await limparAnexos(tarefa.id);
@@ -119,7 +147,7 @@ function renderizarTarefa(tarefa) {
                 } catch (erro) {
                     console.error(erro);
 
-                    alert(
+                    mostrarAviso(
                         "Tarefa excluída, mas a limpeza dos anexos falhou."
                     );
                 }
@@ -140,6 +168,7 @@ function renderizarTarefa(tarefa) {
 listaObjetos.forEach((tarefa) => {
     renderizarTarefa(tarefa);
 })
+atualizarEstadoVazioTarefas();
 
 
 form.addEventListener('submit', function(evento){
@@ -153,10 +182,12 @@ form.addEventListener('submit', function(evento){
         const descricao = textRecebido.value.trim();
 
         if(descricao.length < 4 || !descricao){
-            alert("Texto inválido ou Vazio. Por favor, verifique e tente novamente!");
+            mostrarAviso("Texto inválido ou vazio. Digite pelo menos 4 caracteres.");
 
             return;
         }
+
+        mostrarAviso("");
 
         listaObjetos.push(tarefas);
 
@@ -164,6 +195,7 @@ form.addEventListener('submit', function(evento){
 
         // Chamando minha função que renderizará toda a lógica desta interface
         renderizarTarefa(tarefas);  //Esse argumento é o meu objeto acima
+        atualizarEstadoVazioTarefas();
        
         // Depois que o programa executar essa série de passos, o valor do input recebe vazio novamente
         form.reset();

@@ -265,15 +265,47 @@ function criarPainelAnexar(tarefaId, rascunhoId){
             });
 
 
-            botaoRemove("Remover", async () => {
-                if(!confirm(
-                    "Remover" + arquivo.name + "deste rascunho?"
-                ))return;
+            // Confirmação inline para remover o anexo (sem usar confirm() do navegador)
+            const confirmacao = document.createElement("div");
+            confirmacao.className = "confirmar-exclusao";
+            confirmacao.hidden = true;
 
+            const pergunta = document.createElement("span");
+            pergunta.textContent = "Remover?";
+
+            const btnSim = document.createElement("button");
+            btnSim.type = "button";
+            btnSim.textContent = "Sim";
+
+            const btnNao = document.createElement("button");
+            btnNao.type = "button";
+            btnNao.textContent = "Não";
+
+            const botoesConfirmar = document.createElement("div");
+            botoesConfirmar.append(btnSim, btnNao);
+            confirmacao.append(pergunta, botoesConfirmar);
+
+            btnNao.addEventListener("click", () => {
+                confirmacao.hidden = true;
+                buttonBaixar.hidden = false;
+                buttonRemove.hidden = false;
+                buttonRemove.focus();
+            });
+
+            btnSim.addEventListener("click", async () => {
                 await atualizar(tabela => tabela.delete(id));
 
                 anexar.focus();
             });
+
+            botaoRemove("Remover", () => {
+                buttonBaixar.hidden = true;
+                buttonRemove.hidden = true;
+                confirmacao.hidden = false;
+                btnNao.focus();
+            });
+
+            div.append(confirmacao);
 
             lista.append(item);
     }

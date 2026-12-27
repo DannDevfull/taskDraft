@@ -80,7 +80,6 @@ header{
 .homePage i:hover{
     transform: translateY(-2px);
     color: var(--high);
-    font-weight: 900;
 }
 
 .logo{
@@ -138,7 +137,6 @@ header{
     }
 
     details .rotulo:hover{
-        font-weight: 700;
         color: var(--high);
     }
 
@@ -180,8 +178,22 @@ header{
 
     details .painel-avisos ul a:hover {
         color: var(--high);
-        font-weight: 900;
-        transform: translateY(-4px);
+    }
+
+    details .painel-avisos ul li.aviso-nao-lido a{
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 600;
+    }
+
+    details .painel-avisos ul li.aviso-nao-lido a::before{
+        content: "";
+        width: 0.5rem;
+        height: 0.5rem;
+        flex-shrink: 0;
+        border-radius: 50%;
+        background-color: var(--high);
     }
 
     
@@ -202,10 +214,9 @@ header{
     
     .change-theme:hover{
         color: var(--texto-sobre-destaque);
-        transform: translateY(-4px);
-        border: 0.1rem solid var(--text-color);
+        transform: translateY(-2px);
+        border: 0.1rem solid var(--high);
         background-color: var(--high);
-        box-shadow: 0 0 20px var(--high);
     }
 }
 
@@ -315,7 +326,8 @@ section{
 
     & .btnTask:hover{
         border-color: var(--text-color);
-        font-weight: 700;
+        opacity: 0.9;
+        transform: translateY(-1px);
     }
 
 
@@ -449,7 +461,8 @@ section{
         transition: 0.3s ease;
     }
     & .btn-form:hover{
-        font-weight: 700;
+        opacity: 0.9;
+        transform: translateY(-1px);
     }
 }
 
@@ -711,7 +724,7 @@ section{
     left: 0;
     width: 100%;
     height: 100%;
-    box-shadow: 0 0 10px 2px var(--color-Calendar);
+    border: 2px solid var(--color-Calendar);
    
 }
 
@@ -913,26 +926,25 @@ section{
 
         & .btn-rascunho:hover{
             color: var(--high);
-            font-weight: 700;
             border-bottom: 1px solid var(--high);
         }
     }
 
     & .rascunhos{
         display: flex;
-        flex-direction: column;
+        flex-direction: row;
         flex-wrap: wrap;
         width: 100%;
         margin-top: 2rem;
-        gap: 3rem;
+    
         
         & article{
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            width: 100%;
-            margin: auto;
+            width: 50%;
+            /* margin: auto; */
             
             & .ideias{
                 width: 14rem;
@@ -984,6 +996,10 @@ section{
                 border-radius: 1rem;
             }
 
+            .anexos ul:empty{
+                display: none;
+            }
+
             .anexos li {
                 display: flex;
                 flex-wrap: wrap;
@@ -994,7 +1010,7 @@ section{
 
             .anexos li span {
                 text-align: start;
-                flex: 1 1 12rem;
+                flex: 1 1 2rem;
                 overflow-wrap: anywhere;
             }
 
@@ -1090,95 +1106,6 @@ div.rascunhos{
     height: auto;
 }
 
-
-
-.question{
-  display: flex;
-  flex-direction: column;
-  font-family: var(--font-corm);
-
-  & h2{
-   font-size: 1.8rem;
-  }
-  & h3{
-    font-weight: 100;
-  }
-}
-
-.inteligenciaArtificial{
-   display: flex;
-   flex-direction: column;
-   justify-content: center;
-   align-items: center;
-   width: 65%;
-   height: auto;
-   margin: auto;
-   margin-top: 4rem;
-
-    & label{
-        font-family: var(--font-man);
-        font-size: 1.2rem;
-        font-weight: 200;
-    }
-
-   & .prompt{
-        width: 100%;
-        height: auto;
-        margin-top: 1rem;
-        background-color: var(--superficie);
-        color: var(--text-color);
-        border-radius: 0.8rem;
-        padding: 3rem;
-   }
-
-   & .prompt::placeholder{
-        color: var(--texto-secundario);
-        font-family:var(--font-man);
-        font-weight: 600;
-        font-size: 0.8rem;
-   }
-
-
-   & .alertIA{
-       color: var(--texto-secundario);
-       font-size: 1rem;
-   }
-
-
-   & .btn-IA{
-        display: flex;
-        padding: 1rem;
-        font-family: var(--font-man);
-        font-weight: 600;
-        color: var(--text-color);
-        background-color: transparent;
-        text-decoration:underline;
-        cursor: pointer;
-        transition: 0.3s ease;
-   }
-   & .btn-IA:hover{
-        transform: translateY(-2px);
-        color: var(--high);
-        font-weight: 700;
-   }
-
-}
-
-.question .resposta{
-    display: flex;
-    flex-direction: row;
-    text-align: justify;
-    width: 65%;
-    height: auto;
-    margin: auto;
-    word-break: break-all;
-    overflow-wrap: break-word;
-    white-space: pre-line;
-    line-height: 2rem;
-    font-size: 1.2rem;
-    font-family: var(--font-man);
-    color: var(--text-color);
-}
 
 
 /* Estilizando o Footer */
@@ -1341,6 +1268,15 @@ footer .logo{
 
     .tasks .rascunhos article .buttonClasses{
         width: 75%;
+    }
+    
+    .anexos li {
+        display: flex;
+        flex-direction: column;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        align-items: center;
+        margin-top: 1rem;
     }
 }
 
@@ -1930,14 +1866,52 @@ footer .logo{
                         */
 }
 
+.estado-vazio{
+    width: 100%;
+    grid-column: 1 / -1;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    font-family: var(--font-man);
+    font-size: 0.95rem;
+    color: var(--texto-secundario);
+}
+
+.aviso-inline{
+    width: 100%;
+    margin-top: 0.5rem;
+    text-align: center;
+    font-family: var(--font-man);
+    font-size: 0.9rem;
+    color: var(--high);
+}
+
+.confirmar-exclusao:not([hidden]){
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem;
+    border: 1px solid var(--borda);
+    border-radius: 0.6rem;
+    background-color: var(--superficie);
+    font-family: var(--font-man);
+    font-size: 0.85rem;
+    color: var(--text-color);
+}
+
+.confirmar-exclusao div{
+    display: flex;
+    gap: 0.5rem;
+}
+
 .letraAnimada{
 
     /* 
         Definindo o formato do círculo que será preenchido dinâmicamente 
     */
     display:  inline-block;
-    width: 1rem;
-    height: 1rem;
+    width: 0.9rem;
+    height: 0.9rem;
     border-radius: 50%;
     margin-left: 2px;
 
@@ -1953,8 +1927,8 @@ footer .logo{
 
         o -webkit-mask serve apenas para garantir compatibilidade com navegadores mais antigos 
     */
-    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 0);
-    mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 0);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 0);
+    mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 0);
 
     
     /* 

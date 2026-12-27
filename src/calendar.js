@@ -7,6 +7,18 @@ const todayBtn = document.querySelector(".today-btn");
 const gotoBtn = document.querySelector(".goto-btn");
 const dateInput = document.querySelector(".date-input");
 
+// Mensagem de aviso inline para data inválida no campo "Ir para"
+const avisoCalendario = document.createElement("p");
+avisoCalendario.className = "aviso-inline";
+avisoCalendario.setAttribute("role", "status");
+avisoCalendario.hidden = true;
+calendar.appendChild(avisoCalendario);
+
+function mostrarAvisoCalendario(mensagem){
+    avisoCalendario.textContent = mensagem;
+    avisoCalendario.hidden = !mensagem;
+}
+
 let today = new Date();
 let activeDay;
 let month = today.getMonth();
@@ -193,6 +205,7 @@ todayBtn.addEventListener("click", () =>{
 });
 
 dateInput.addEventListener("input", (event) =>{
+    mostrarAvisoCalendario("");
     // Permita apenas números; remova qualquer outra coisa.
     dateInput.value = dateInput.value.replace(/[^0-9/]/g, "");
 
@@ -224,11 +237,12 @@ function gotoDate(){
             month = dateArray[0] - 1;
             // Converte o ano para número para continuar comparando corretamente com o ano atual
             year = Number(dateArray[1]);
+            mostrarAvisoCalendario("");
             initCalendar();
             return;
         }
     }
 
     // Se a data for inválida
-    alert("Data inválida! Verifique e tente novamente.");
+    mostrarAvisoCalendario("Data inválida! Use o formato mm/aaaa.");
 }
