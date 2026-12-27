@@ -1520,8 +1520,26 @@ footer .logo{
         margin-bottom: 0;
     }
 
-    .agendaTarefas, .tasks .rascunhos, .inteligenciaArtificial {
+    .agendaTarefas, .tasks .rascunhos {
         margin-top: 1.25rem;
+    }
+}
+
+
+@media (max-width: 690px){
+     .tasks  .rascunhos{
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: start;
+    }
+
+    .tasks .rascunhos article .buttonClasses{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        row-gap: 1.4rem;
     }
 }
 
@@ -1635,7 +1653,12 @@ footer .logo{
         white-space: nowrap;
         font-size: 0.85rem;
     }
-    
+
+    .tasks .rascunhos article{
+      width: 100%;
+    }
+
+
     .tasks .heading{
         display: flex;
         flex-direction: column;
